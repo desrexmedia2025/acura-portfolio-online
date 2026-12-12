@@ -18,8 +18,9 @@ export const DEFAULT_CONTENT = {
     titleTail: 'and the launch.',
     lede:
       'Acurastudio is a media and technology studio in Accra. We design and build websites, craft brands, and shoot the photography, video and media that make them feel real.',
-    primaryCta: { label: 'See the work', href: '#work' },
-    secondaryCta: { label: 'Start a project', href: '#contact' },
+    // The reference puts the primary action first and the portfolio second.
+    primaryCta: { label: 'Start a Project', href: '/contact' },
+    secondaryCta: { label: 'View Portfolio', href: '#work' },
     stats: [
       { value: '6', label: 'Disciplines under one roof' },
       { value: '40+', label: 'Projects delivered' },

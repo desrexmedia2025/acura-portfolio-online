@@ -122,3 +122,27 @@ export function Repeatable({ label, items, onChange, blank, render, addLabel }) 
     </section>
   );
 }
+
+/**
+ * Edits a flat list of short strings (feature bullets, tags) as one field per
+ * line, which is far faster to use than a repeatable block of single inputs.
+ */
+export function ListField({ label, value, onChange, hint, rows = 6 }) {
+  return (
+    <Field label={label} hint={hint}>
+      <textarea
+        rows={rows}
+        value={(Array.isArray(value) ? value : []).join('\n')}
+        onChange={(e) =>
+          onChange(
+            e.target.value
+              .split('\n')
+              .map((line) => line.trim())
+              .filter(Boolean)
+          )
+        }
+        placeholder="One per line"
+      />
+    </Field>
+  );
+}

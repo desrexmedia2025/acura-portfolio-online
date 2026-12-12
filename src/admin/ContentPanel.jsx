@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { saveContent } from '../lib/api';
-import { Area, ImageField, Repeatable, Text } from './fields';
+import { ICON_LABELS } from '../components/Icon';
+import { Area, ImageField, ListField, Repeatable, Select, Text } from './fields';
 
 export default function ContentPanel({ content, onSaved, notify }) {
   const [draft, setDraft] = useState(content);
@@ -129,15 +130,23 @@ export default function ContentPanel({ content, onSaved, notify }) {
             label="Disciplines"
             items={draft.services}
             addLabel="Add service"
-            blank={{ title: '', note: '', detail: '' }}
+            blank={{ icon: 'star', title: '', note: '', detail: '', features: [] }}
             onChange={(items) => set('services', items)}
             render={(item, i, update) => (
               <>
                 <div className="grid-2">
+                  <Select label="Icon" value={item.icon} options={ICON_LABELS} onChange={(v) => update({ icon: v })} />
                   <Text label="Title" value={item.title} onChange={(v) => update({ title: v })} />
-                  <Text label="One-line note" value={item.note} onChange={(v) => update({ note: v })} />
                 </div>
+                <Text label="One-line note" value={item.note} onChange={(v) => update({ note: v })} />
                 <Area label="Detail" rows={2} value={item.detail} onChange={(v) => update({ detail: v })} />
+                <ListField
+                  label="Feature chips"
+                  rows={4}
+                  value={item.features}
+                  onChange={(v) => update({ features: v })}
+                  hint="One per line — these become the ticked chips on the services page."
+                />
               </>
             )}
           />

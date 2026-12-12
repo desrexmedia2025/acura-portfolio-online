@@ -5,7 +5,7 @@
 export const DEFAULT_CONTENT = {
   // Bumped when the shape or the defaults of a section change materially.
   // Stored content below this version is migrated forward on read.
-  contentVersion: 3,
+  contentVersion: 4,
 
   brand: {
     name: 'Acurastudio',
@@ -63,12 +63,54 @@ export const DEFAULT_CONTENT = {
   },
 
   services: [
-    { title: 'Web Development', note: 'Fast, responsive websites, storefronts and platforms.', detail: 'Design and build, from a single landing page to a full data platform with payments and dashboards.' },
-    { title: 'Graphic Design', note: 'Logos, brand identities, flyers and social artwork.', detail: 'Identity systems, campaign artwork and print — everything a brand needs to look consistent everywhere.' },
-    { title: 'Media Shots', note: 'Social-first stills and content packages.', detail: 'Scroll-stopping image sets for launches, products and profiles, delivered ready for the feed.' },
-    { title: 'Videography', note: 'Films, adverts, event coverage and reels.', detail: 'Concept, shoot and edit — from a 30-second reel to a full brand film or event coverage.' },
-    { title: 'Photography', note: 'Portraits, products, events and editorial.', detail: 'Studio or location, lit and directed, delivered retouched and ready for web, print and press.' },
-    { title: 'Web Platforms', note: 'Dashboards, booking systems and data tools.', detail: 'Accounts, payments, admin panels and reporting — the systems behind a business, not just its front door.' },
+    {
+      icon: 'code',
+      title: 'Web Development',
+      note: 'Sites that load fast and turn visits into enquiries.',
+      detail:
+        'Design and build, from a single landing page to a storefront with payments — written to run on the networks and devices people here actually use.',
+      features: ['Business websites', 'E-commerce stores', 'Landing pages', 'CMS builds', 'Performance & SEO', 'Care after launch'],
+    },
+    {
+      icon: 'palette',
+      title: 'Graphic Design',
+      note: 'Identity systems that hold together everywhere.',
+      detail:
+        'Logo, type, colour and layout decided once and applied consistently — so a flyer, a shopfront and an Instagram post all look like the same business.',
+      features: ['Logo systems', 'Brand identity', 'Flyers & posters', 'Social artwork', 'Business cards', 'Print preparation'],
+    },
+    {
+      icon: 'camera',
+      title: 'Media Shots',
+      note: 'Social-first stills, delivered ready for the feed.',
+      detail:
+        'Scroll-stopping image sets for launches, products and profiles — shot, selected and edited so you can post the same week.',
+      features: ['Product stills', 'Social content sets', 'Launch imagery', 'Profile portraits', 'Same-week delivery', 'Edited & retouched'],
+    },
+    {
+      icon: 'video',
+      title: 'Videography',
+      note: 'Films and reels, from first concept to final cut.',
+      detail:
+        'Concept, shoot and edit under one roof — a thirty-second reel for the feed or a full brand film, with the sound and colour work done properly.',
+      features: ['Brand films', 'Event coverage', 'Short-form reels', 'Adverts', 'Concept & scripting', 'Edit, colour & sound'],
+    },
+    {
+      icon: 'star',
+      title: 'Photography',
+      note: 'Lit, directed and retouched — studio or location.',
+      detail:
+        'Portraits, products, events and editorial, lit and directed on set, then retouched and delivered in the sizes you need for web, print and press.',
+      features: ['Portraits', 'Product photography', 'Event photography', 'Editorial', 'Studio or location', 'Retouching included'],
+    },
+    {
+      icon: 'growth',
+      title: 'Web Platforms',
+      note: 'The systems behind a business, not just its front door.',
+      detail:
+        'Dashboards, booking systems and data tools with accounts, payments, admin panels and reporting — built to be handed over and run by your team.',
+      features: ['Dashboards', 'Booking systems', 'User accounts', 'Payments', 'Admin panels', 'Handover & training'],
+    },
   ],
 
   process: [

@@ -70,6 +70,33 @@ const STEPS = [
       };
     },
   },
+  {
+    from: 3,
+    label: 'Give every discipline an icon, detail copy and feature chips',
+    apply(content) {
+      // The services page now renders a media panel, detail copy and capability
+      // chips. Copy the richer seed fields onto each stored service by title so
+      // the new shape appears, while keeping any wording the editor wrote.
+      const seed = DEFAULT_CONTENT.services || [];
+      if (!Array.isArray(content.services)) return content;
+
+      return {
+        ...content,
+        services: content.services.map((svc) => {
+          const match = seed.find((s) => s.title === svc?.title);
+          if (!match) return svc;
+          return {
+            ...match,
+            ...svc,
+            icon: svc.icon || match.icon,
+            features:
+              Array.isArray(svc.features) && svc.features.length ? svc.features : match.features,
+            detail: svc.detail || match.detail,
+          };
+        }),
+      };
+    },
+  },
 ];
 
 export const CURRENT_VERSION = DEFAULT_CONTENT.contentVersion ?? 1;

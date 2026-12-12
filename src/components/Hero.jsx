@@ -2,10 +2,10 @@ import Icon from './Icon';
 import CtaLink from './CtaLink';
 
 /**
- * Home hero: badge, headline, trust line on the left, a floating card deck on
- * the right. Mirrors the reference layout while keeping the studio palette.
+ * Editorial hero. Type-led and left-aligned, with an index ledger standing in
+ * for a card deck: numbered rows, hairlines, no boxes.
  */
-export default function Hero({ hero, whatsappHref }) {
+export default function Hero({ hero }) {
   const primary = hero.primaryCta || {};
   const secondary = hero.secondaryCta || {};
 
@@ -14,8 +14,8 @@ export default function Hero({ hero, whatsappHref }) {
       <div className="wrap hero2">
         <div className="hero2__copy" data-reveal>
           {hero.badge && (
-            <span className="hero2__badge">
-              <Icon name="bolt" size={14} />
+            <span className="hero2__kicker">
+              <span className="hero2__kicker-num">01</span>
               {hero.badge}
             </span>
           )}
@@ -30,26 +30,22 @@ export default function Hero({ hero, whatsappHref }) {
             <CtaLink
               className="btn btn--solid"
               cta={primary}
-              fallbackLabel="Start a project"
+              fallbackLabel="Start a Project"
               fallbackHref="/contact"
-            >
-              <Icon name="bolt" size={16} />
-            </CtaLink>
+            />
             <CtaLink
-              className="btn btn--outline"
+              className="btn btn--line"
               cta={secondary}
               fallbackLabel="View Portfolio"
               fallbackHref="#work"
-            >
-              <Icon name="growth" size={16} />
-            </CtaLink>
+            />
           </div>
 
           {hero.trust?.length > 0 && (
             <ul className="hero2__trust">
               {hero.trust.map((item) => (
                 <li key={item.label}>
-                  <Icon name={item.icon || 'check'} size={16} />
+                  <Icon name={item.icon || 'check'} size={14} />
                   {item.label}
                 </li>
               ))}
@@ -57,29 +53,30 @@ export default function Hero({ hero, whatsappHref }) {
           )}
         </div>
 
-        <div className="hero2__deck" data-reveal>
+        <div className="hero2__ledger" data-reveal>
           {hero.floatingBadge && (
-            <span className="hero2__float hero2__float--tl">
-              <Icon name="check" size={14} />
+            <span className="hero2__stamp">
+              <Icon name="check" size={13} />
               {hero.floatingBadge}
             </span>
           )}
 
-          <div className="hero2__cards">
-            {hero.cards?.map((card) => (
-              <article className="mini-card" key={card.title}>
-                <span className="mini-card__icon">
-                  <Icon name={card.icon} size={22} />
+          <ol className="ledger">
+            {hero.cards?.map((card, i) => (
+              <li className="ledger__row" key={card.title}>
+                <span className="ledger__num">{String(i + 1).padStart(2, '0')}</span>
+                <Icon name={card.icon} size={19} className="ledger__icon" />
+                <span className="ledger__body">
+                  <strong>{card.title}</strong>
+                  <span>{card.note}</span>
                 </span>
-                <h3>{card.title}</h3>
-                <p>{card.note}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
 
           {hero.ratingBadge && (
-            <span className="hero2__float hero2__float--br">
-              <Icon name="star" size={14} />
+            <span className="hero2__stamp hero2__stamp--bottom">
+              <Icon name="star" size={13} />
               {hero.ratingBadge}
             </span>
           )}

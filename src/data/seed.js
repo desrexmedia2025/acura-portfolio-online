@@ -5,7 +5,7 @@
 export const DEFAULT_CONTENT = {
   // Bumped when the shape or the defaults of a section change materially.
   // Stored content below this version is migrated forward on read.
-  contentVersion: 4,
+  contentVersion: 5,
 
   brand: {
     name: 'Acurastudio',
@@ -69,6 +69,10 @@ export const DEFAULT_CONTENT = {
       note: 'Sites that load fast and turn visits into enquiries.',
       detail:
         'Design and build, from a single landing page to a storefront with payments — written to run on the networks and devices people here actually use.',
+      media: [
+        { type: 'image', url: '/seed/web-platform.jpg', caption: 'Sankofa Pay — platform build' },
+        { type: 'image', url: '/seed/hero-studio.jpg', caption: 'Working session, Accra' },
+      ],
       features: ['Business websites', 'E-commerce stores', 'Landing pages', 'CMS builds', 'Performance & SEO', 'Care after launch'],
     },
     {
@@ -77,6 +81,9 @@ export const DEFAULT_CONTENT = {
       note: 'Identity systems that hold together everywhere.',
       detail:
         'Logo, type, colour and layout decided once and applied consistently — so a flyer, a shopfront and an Instagram post all look like the same business.',
+      media: [
+        { type: 'image', url: '/seed/graphic-identity.jpg', caption: 'Adinkra Coffee — identity' },
+      ],
       features: ['Logo systems', 'Brand identity', 'Flyers & posters', 'Social artwork', 'Business cards', 'Print preparation'],
     },
     {
@@ -85,6 +92,9 @@ export const DEFAULT_CONTENT = {
       note: 'Social-first stills, delivered ready for the feed.',
       detail:
         'Scroll-stopping image sets for launches, products and profiles — shot, selected and edited so you can post the same week.',
+      media: [
+        { type: 'image', url: '/seed/media-event.jpg', caption: 'Creative Week — content set' },
+      ],
       features: ['Product stills', 'Social content sets', 'Launch imagery', 'Profile portraits', 'Same-week delivery', 'Edited & retouched'],
     },
     {
@@ -93,6 +103,9 @@ export const DEFAULT_CONTENT = {
       note: 'Films and reels, from first concept to final cut.',
       detail:
         'Concept, shoot and edit under one roof — a thirty-second reel for the feed or a full brand film, with the sound and colour work done properly.',
+      media: [
+        { type: 'image', url: '/seed/videography-set.jpg', caption: 'Night Market Film — on set' },
+      ],
       features: ['Brand films', 'Event coverage', 'Short-form reels', 'Adverts', 'Concept & scripting', 'Edit, colour & sound'],
     },
     {
@@ -101,6 +114,9 @@ export const DEFAULT_CONTENT = {
       note: 'Lit, directed and retouched — studio or location.',
       detail:
         'Portraits, products, events and editorial, lit and directed on set, then retouched and delivered in the sizes you need for web, print and press.',
+      media: [
+        { type: 'image', url: '/seed/photography-portrait.jpg', caption: 'Portraits of Accra' },
+      ],
       features: ['Portraits', 'Product photography', 'Event photography', 'Editorial', 'Studio or location', 'Retouching included'],
     },
     {
@@ -109,6 +125,9 @@ export const DEFAULT_CONTENT = {
       note: 'The systems behind a business, not just its front door.',
       detail:
         'Dashboards, booking systems and data tools with accounts, payments, admin panels and reporting — built to be handed over and run by your team.',
+      media: [
+        { type: 'image', url: '/seed/web-platform.jpg', caption: 'Dashboard build' },
+      ],
       features: ['Dashboards', 'Booking systems', 'User accounts', 'Payments', 'Admin panels', 'Handover & training'],
     },
   ],

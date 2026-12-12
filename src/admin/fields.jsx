@@ -1,5 +1,7 @@
 import ImagePicker from './ImagePicker';
 
+export { default as ImagePickerBase } from './ImagePicker';
+
 /** Small, dependency-free field primitives shared by every admin panel. */
 
 export function Field({ label, hint, children }) {

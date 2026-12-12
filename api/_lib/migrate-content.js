@@ -97,6 +97,27 @@ const STEPS = [
       };
     },
   },
+  {
+    from: 4,
+    label: 'Give each discipline a starting media grid',
+    apply(content) {
+      // Media grids are new. Seed each service with the studio's existing
+      // images so the page does not launch with six empty panels — the editor
+      // can replace or clear them from the Services tab.
+      const seed = DEFAULT_CONTENT.services || [];
+      if (!Array.isArray(content.services)) return content;
+
+      return {
+        ...content,
+        services: content.services.map((svc) => {
+          if (Array.isArray(svc?.media) && svc.media.length) return svc;
+          const match = seed.find((s) => s.title === svc?.title);
+          if (!match?.media?.length) return svc;
+          return { ...svc, media: structuredClone(match.media) };
+        }),
+      };
+    },
+  },
 ];
 
 export const CURRENT_VERSION = DEFAULT_CONTENT.contentVersion ?? 1;

@@ -3,12 +3,14 @@ import { useSite } from '../lib/SiteContext';
 import { checkLogin, clearPass, getPass, setPass } from '../lib/api';
 import ContentPanel from './ContentPanel';
 import HomePanel from './HomePanel';
+import ServicesPanel from './ServicesPanel';
 import ProjectsPanel from './ProjectsPanel';
 import LibraryPanel from './LibraryPanel';
 import DesignPanel from './DesignPanel';
 
 const TABS = [
   { id: 'home', label: 'Home page' },
+  { id: 'services', label: 'Services' },
   { id: 'content', label: 'Content' },
   { id: 'projects', label: 'Projects' },
   { id: 'library', label: 'Uploads' },
@@ -149,6 +151,7 @@ export default function Admin() {
 
       <main className="admin__main">
         {tab === 'home' && <HomePanel content={content} onSaved={refresh} notify={notify} />}
+        {tab === 'services' && <ServicesPanel content={content} onSaved={refresh} notify={notify} />}
         {tab === 'content' && <ContentPanel content={content} onSaved={refresh} notify={notify} />}
         {tab === 'projects' && <ProjectsPanel projects={projects} onChanged={refresh} notify={notify} />}
         {tab === 'library' && <LibraryPanel notify={notify} onChanged={refresh} />}

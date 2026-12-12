@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ContactBand from '../components/ContactBand';
 import Icon from '../components/Icon';
+import ServiceMediaGrid from '../components/ServiceMediaGrid';
 import { useSite } from '../lib/SiteContext';
 import { whatsappLink } from '../lib/nav';
 
@@ -72,13 +73,7 @@ export default function ServicesPage() {
               id={`svc-${index + 1}`}
             >
               <div className="svc-row__media" data-reveal="scale">
-                <span className="svc-row__num" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="svc-row__icon">
-                  <Icon name={service.icon} size={40} />
-                </span>
-                <span className="svc-row__label">{service.title}</span>
+                <ServiceMediaGrid service={service} index={index} />
               </div>
 
               <div className="svc-row__body" data-reveal>

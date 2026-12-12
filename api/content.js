@@ -1,5 +1,6 @@
 import { getSql, ensureSchema, send } from '../_lib/db.js';
 import { DEFAULT_CONTENT, DEFAULT_PROJECTS } from '../../src/data/seed.js';
+import { migrateContent, CURRENT_VERSION } from './_lib/migrate-content.js';
 
 /** GET /api/content — everything the site needs to render, in one request. */
 export default async function handler(req, res) {
@@ -18,6 +19,18 @@ export default async function handler(req, res) {
 
   const settings = await sql`SELECT value FROM settings WHERE key = 'content'`;
   let content = settings.length ? settings[0].value : DEFAULT_CONTENT;
+
+  // Bring stored copy forward when the defaults have changed underneath it.
+  const before = content?.contentVersion ?? 1;
+  content = migrateContent(content);
+  if (before !== CURRENT_VERSION) {
+    try {
+      await sql`UPDATE settings SET value = ${JSON.stringify(content)}::jsonb,
+        updated_at = NOW() WHERE key = 'content'`;
+    } catch {
+      /* a failed write should never stop the page rendering */
+    }
+  }
 
   if (!settings.length) {
     await sql`INSERT INTO settings (key, value) VALUES ('content', ${JSON.stringify(

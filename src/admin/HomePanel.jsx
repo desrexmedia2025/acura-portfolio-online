@@ -52,7 +52,7 @@ export default function HomePanel({ content, onSaved, notify }) {
       <div className="panel__head">
         <div>
           <h2>Home page</h2>
-          <p>The hero, headline services, everyday services and FAQ.</p>
+          <p>The hero, headline services, the full discipline list and the FAQ.</p>
         </div>
         <button className="btn btn--solid btn--sm" onClick={save} disabled={saving || !dirty}>
           {saving ? 'Saving…' : dirty ? 'Save changes' : 'Saved'}
@@ -122,9 +122,9 @@ export default function HomePanel({ content, onSaved, notify }) {
         </section>
 
         <section className="group">
-          <h3>Core services</h3>
+          <h3>Headline services</h3>
           <p className="group__hint">
-            The three large cards. The <strong>second</strong> card is shown inverted.
+            The three large cards. The <strong>second</strong> card is the dark one.
           </p>
           <div className="grid-2">
             <Text label="Eyebrow pill" value={draft.coreServices?.eyebrow} onChange={(v) => set('coreServices.eyebrow', v)} />
@@ -151,7 +151,11 @@ export default function HomePanel({ content, onSaved, notify }) {
         </section>
 
         <section className="group">
-          <h3>Everyday services</h3>
+          <h3>Everything else we do</h3>
+          <p className="group__hint">
+            The full spread of studio capabilities. This is the list to keep honest — only
+            put things here the studio can actually deliver.
+          </p>
           <div className="grid-2">
             <Text label="Eyebrow pill" value={draft.everyday?.eyebrow} onChange={(v) => set('everyday.eyebrow', v)} />
             <Text label="Lede" value={draft.everyday?.lede} onChange={(v) => set('everyday.lede', v)} />
@@ -159,7 +163,7 @@ export default function HomePanel({ content, onSaved, notify }) {
             <Text label="Accent word" value={draft.everyday?.titleEm} onChange={(v) => set('everyday.titleEm', v)} />
           </div>
           <Repeatable
-            label="Small service cards"
+            label="Capability cards"
             items={draft.everyday?.items}
             addLabel="Add service"
             blank={{ icon: 'star', title: '', body: '' }}

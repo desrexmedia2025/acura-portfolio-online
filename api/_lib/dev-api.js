@@ -1,5 +1,6 @@
 import { getSql, ensureSchema } from './db.js';
 import { DEFAULT_CONTENT, DEFAULT_PROJECTS } from '../../src/data/seed.js';
+import { migrateContent } from './migrate-content.js';
 
 /**
  * Dev-only emulation of the serverless API so `npm run dev` is fully usable
@@ -46,21 +47,16 @@ export function devApi() {
     return sql;
   };
 
-  // Shallow-per-section merge so a partial save never wipes untouched copy.
+  // Production replaces the stored document wholesale. Mirror that exactly:
+  // do NOT merge defaults in, or a stored document missing `contentVersion`
+  // would silently inherit the current one and never migrate.
   const mergeContent = (incoming) => {
-    const out = structuredClone(state.content);
-    for (const [key, value] of Object.entries(incoming || {})) {
-      if (value && typeof value === 'object' && !Array.isArray(value) && out[key] && typeof out[key] === 'object' && !Array.isArray(out[key])) {
-        out[key] = { ...out[key], ...value };
-      } else {
-        out[key] = value;
-      }
-    }
-    return out;
+    if (!incoming || typeof incoming !== 'object') return structuredClone(state.content);
+    return structuredClone(incoming);
   };
 
   const statePayload = () => ({
-    content: state.content,
+    content: migrateContent(state.content),
     projects: state.projects,
     storage: getSql() ? 'database' : 'memory',
     hasPassword: Boolean(process.env.ADMIN_PASSWORD),
@@ -101,7 +97,7 @@ export function devApi() {
     if (path === '/api/admin/logout' && req.method === 'POST') return json(res, 200, { ok: true });
 
     if (path === '/api/admin/content') {
-      if (req.method === 'GET') return json(res, 200, state.content);
+      if (req.method === 'GET') return json(res, 200, migrateContent(state.content));
       if (req.method === 'PUT') {
         const body = await readBody(req);
         state.content = mergeContent(body.content ?? body);
@@ -116,7 +112,7 @@ export function devApi() {
           dbWarned = true;
           console.warn('[dev-api] database unavailable, kept in memory:', err.message);
         }
-        return json(res, 200, { ok: true, content: state.content, storage: db() ? 'database' : 'memory' });
+        return json(res, 200, { ok: true, content: migrateContent(state.content), storage: db() ? 'database' : 'memory' });
       }
     }
 

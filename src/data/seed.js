@@ -3,6 +3,10 @@
 // value wins. Keep this file plain JSON so the serverless API can import it.
 
 export const DEFAULT_CONTENT = {
+  // Bumped when the shape or the defaults of a section change materially.
+  // Stored content below this version is migrated forward on read.
+  contentVersion: 2,
+
   brand: {
     name: 'Acurastudio',
     tagline: 'Media and tech',
@@ -34,15 +38,15 @@ export const DEFAULT_CONTENT = {
     floatingBadge: 'Project delivered',
     ratingBadge: '5.0 client rating',
     trust: [
-      { icon: 'check', label: '100% Satisfaction' },
-      { icon: 'bolt', label: 'On-time Delivery' },
-      { icon: 'shield', label: 'Affordable Pricing' },
+      { icon: 'check', label: 'Brand, code & camera in house' },
+      { icon: 'shield', label: 'Fixed quote before we start' },
+      { icon: 'bolt', label: 'Accra-based, working worldwide' },
     ],
     cards: [
-      { icon: 'code', title: 'Web Development', note: 'Fast, modern sites' },
-      { icon: 'palette', title: 'Graphics Design', note: 'Brands that stand out' },
-      { icon: 'mobile', title: 'Mobile Apps', note: 'Android & iOS' },
-      { icon: 'growth', title: 'Digital Growth', note: 'Built to scale' },
+      { icon: 'code', title: 'Web Development', note: 'Sites, storefronts, platforms' },
+      { icon: 'palette', title: 'Graphic Design', note: 'Identity, print, social' },
+      { icon: 'camera', title: 'Media Shots', note: 'Social-first stills' },
+      { icon: 'video', title: 'Photo & Film', note: 'Shot and edited in house' },
     ],
   },
 
@@ -64,7 +68,7 @@ export const DEFAULT_CONTENT = {
     { title: 'Media Shots', note: 'Social-first stills and content packages.', detail: 'Scroll-stopping image sets for launches, products and profiles, delivered ready for the feed.' },
     { title: 'Videography', note: 'Films, adverts, event coverage and reels.', detail: 'Concept, shoot and edit — from a 30-second reel to a full brand film or event coverage.' },
     { title: 'Photography', note: 'Portraits, products, events and editorial.', detail: 'Studio or location, lit and directed, delivered retouched and ready for web, print and press.' },
-    { title: 'More', note: 'SMS, data platforms, AFA registration, source code.', detail: 'The everyday digital services that keep businesses running — ask us what you need.' },
+    { title: 'Web Platforms', note: 'Dashboards, booking systems and data tools.', detail: 'Accounts, payments, admin panels and reporting — the systems behind a business, not just its front door.' },
   ],
 
   process: [
@@ -100,34 +104,59 @@ export const DEFAULT_CONTENT = {
       {
         icon: 'code',
         title: 'Web Development',
-        body: 'Fast, responsive and modern websites built to convert visitors into customers and represent your brand online.',
+        body: 'Fast, responsive websites, storefronts and platforms — built to load quickly on the networks and devices people actually use.',
       },
       {
         icon: 'palette',
-        title: 'Graphics Design',
-        body: 'Creative logos, brand identities, flyers and social media graphics that make your business memorable and professional.',
+        title: 'Graphic Design',
+        body: 'Logos, identity systems, flyers and social artwork that keep a brand looking like itself everywhere it shows up.',
       },
       {
-        icon: 'mobile',
-        title: 'Mobile App Development',
-        body: 'Custom Android and iOS apps that solve real problems and give your customers the best mobile experience.',
+        icon: 'camera',
+        title: 'Photo & Film',
+        body: 'Portraits, products, events, brand films and reels — shot, lit, directed and edited in house, ready for web and print.',
       },
     ],
   },
 
-  // The wider everyday offering, shown as a compact icon grid.
+  // What the studio actually does, beyond the three headline disciplines.
+  // Grouped so a visitor can find the thing that matches what they need.
   everyday: {
-    eyebrow: 'More services',
-    title: 'Everyday',
-    titleEm: 'Digital Services',
-    lede: 'Beyond web, mobile and design, we also provide these everyday digital services.',
+    eyebrow: 'Everything we do',
+    title: 'More than',
+    titleEm: 'the headline',
+    lede: 'The studio runs on a wider bench than three services — here is the full spread, from the launch campaign to what happens after go-live.',
     items: [
-      { icon: 'chat', title: 'SMS Gateway', body: 'Reliable bulk SMS gateway solutions for businesses to reach their customers instantly.' },
-      { icon: 'wifi', title: 'Data Bundle', body: 'Affordable data bundles for all networks, delivered fast and hassle-free.' },
-      { icon: 'shield', title: 'AFA Registration', body: 'Quick and accurate AFA registration services handled for you from start to finish.' },
-      { icon: 'graduation', title: 'BECE & WASSCE Results', body: 'Check and retrieve BECE and WASSCE results quickly and securely.' },
-      { icon: 'user', title: 'Subscriptions & Premium Accounts', body: 'Access to trusted subscriptions and premium accounts at affordable rates.' },
-      { icon: 'box', title: 'Source Code', body: 'Ready-made and custom source code for websites, apps and school/business systems.' },
+      {
+        icon: 'camera',
+        title: 'Media Shots',
+        body: 'Social-first stills and content packages for launches, products and profiles — delivered ready for the feed.',
+      },
+      {
+        icon: 'video',
+        title: 'Videography',
+        body: 'Brand films, adverts, event coverage and short-form reels, from concept through to the final edit.',
+      },
+      {
+        icon: 'palette',
+        title: 'Identity & Print',
+        body: 'Logo systems, stationery, flyers, banners and packaging artwork, prepared properly for print.',
+      },
+      {
+        icon: 'code',
+        title: 'Websites & Storefronts',
+        body: 'Marketing sites, e-commerce builds and content-managed platforms that you can update yourself.',
+      },
+      {
+        icon: 'growth',
+        title: 'Web Platforms',
+        body: 'Dashboards, booking systems and data platforms with accounts, payments and admin tools.',
+      },
+      {
+        icon: 'check',
+        title: 'Care After Launch',
+        body: 'Updates, fixes, new content and the next round of features, with someone who already knows the build.',
+      },
     ],
   },
 

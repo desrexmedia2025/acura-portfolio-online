@@ -3,7 +3,7 @@
 A complete studio site for **Acurastudio** (Accra, Ghana) with a password-protected
 admin CMS. React + Vite, Vercel serverless functions, Neon Postgres for storage.
 
-**Disciplines:** Web Development · Graphic Design · Media Shots · Videography · Photography · More
+**Disciplines:** Web Development · Graphic Design · Media Shots · Videography · Photography · Web Platforms
 
 ---
 
@@ -117,3 +117,16 @@ src/
   `ADMIN_PASSWORD` if it is ever shared.
 - Accent colour chosen in Admin → Design is stored per browser. To make it permanent
   for all visitors, set `--lime` in `src/styles.css`.
+
+## Content versions
+
+Stored copy always wins over `src/data/seed.js`, so improving a default never
+reaches a site that has already saved once. To fix that, content carries a
+`contentVersion` and `api/_lib/migrate-content.js` upgrades stored documents on
+read, section by section — anything the editor has not customised is replaced,
+everything else is left alone.
+
+Bump `contentVersion` in the seed and add a step to `STEPS` when a section's
+defaults change materially or a stored value is wrong. The public content
+endpoint writes the upgraded document back, and the admin panel reads through
+the same migration, so the editor never shows stale copy.

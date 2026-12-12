@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Topbar from './components/Topbar';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
+import { useScrollProgress, useParallax } from './lib/useMotion';
 
 /**
  * Shared shell for every public page: skip link, glass navbar, routed
@@ -10,6 +11,9 @@ import FloatingActions from './components/FloatingActions';
  */
 export default function Site() {
   const { pathname, hash } = useLocation();
+
+  useScrollProgress();
+  useParallax();
 
   useEffect(() => {
     if (hash) {

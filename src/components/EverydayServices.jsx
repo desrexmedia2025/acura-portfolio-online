@@ -19,7 +19,7 @@ export default function EverydayServices({ data }) {
             <article
               className="every-card"
               key={item.title}
-              data-reveal
+              data-reveal="scale"
               data-delay={['', 'd1', 'd2'][i % 3]}
             >
               <span className="every-card__icon">

@@ -7,7 +7,7 @@ export default function Faq({ data }) {
   return (
     <section className="faq">
       <div className="wrap">
-        <header className="sec-head sec-head--center" data-reveal>
+        <header className="sec-head sec-head--center" data-reveal="clip">
           {data.eyebrow && <span className="pill">{data.eyebrow}</span>}
           <h2 className="sec-head__title">
             {data.title} <em>{data.titleEm}</em>

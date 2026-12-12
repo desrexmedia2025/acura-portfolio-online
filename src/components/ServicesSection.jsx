@@ -22,7 +22,7 @@ export default function ServicesSection({ data }) {
             <article
               key={item.title}
               className={`core-card ${i === 1 ? 'is-featured' : ''}`}
-              data-reveal
+              data-reveal="scale"
               data-delay={['', 'd1', 'd2'][i]}
             >
               <span className="core-card__icon">

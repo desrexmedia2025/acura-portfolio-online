@@ -12,7 +12,7 @@ export default function Hero({ hero, whatsappHref }) {
   return (
     <section className="hero-wrap">
       <div className="wrap hero2">
-        <div className="hero2__copy" data-reveal>
+        <div className="hero2__copy" data-reveal="left">
           {hero.badge && (
             <span className="hero2__badge">
               <Icon name="bolt" size={14} />
@@ -57,7 +57,7 @@ export default function Hero({ hero, whatsappHref }) {
           )}
         </div>
 
-        <div className="hero2__deck" data-reveal>
+        <div className="hero2__deck" data-reveal="scale" data-parallax="0.06">
           {hero.floatingBadge && (
             <span className="hero2__float hero2__float--tl">
               <Icon name="check" size={14} />

@@ -39,6 +39,46 @@ export function devApi() {
       req.on('error', reject);
     });
 
+  // Multipart reader — mirrors api/upload.js so the ImagePicker's real upload
+  // path can be exercised locally instead of only the JSON fallback.
+  const readMultipart = (req, { maxBytes = 5_000_000 } = {}) =>
+    new Promise((resolve, reject) => {
+      const chunks = [];
+      let size = 0;
+      req.on('data', (c) => {
+        size += c.length;
+        if (size > maxBytes) {
+          reject(new Error('Payload too large'));
+          req.destroy();
+          return;
+        }
+        chunks.push(c);
+      });
+      req.on('end', () => {
+        const raw = Buffer.concat(chunks).toString('latin1');
+        const boundary = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(
+          req.headers['content-type'] || ''
+        );
+        const marker = boundary && (boundary[1] || boundary[2]);
+        if (!marker) return reject(new Error('Not a multipart body'));
+
+        for (const part of raw.split(`--${marker}`)) {
+          if (!/name="file"/.test(part)) continue;
+          const split = part.indexOf('\r\n\r\n');
+          if (split === -1) continue;
+          const headers = part.slice(0, split);
+          const data = part.slice(split + 4).replace(/\r\n$/, '');
+          const name = /filename="([^"]*)"/.exec(headers)?.[1] || 'upload';
+          const mime =
+            /content-type:\s*([^\r\n;]+)/i.exec(headers)?.[1]?.trim() || 'image/jpeg';
+          resolve({ filename: name, mime, buffer: Buffer.from(data, 'latin1') });
+          return;
+        }
+        reject(new Error('No file part in the request'));
+      });
+      req.on('error', reject);
+    });
+
   // Try the real database first; fall back to in-memory when it is unreachable.
   const db = () => {
     const sql = getSql();
@@ -77,6 +117,33 @@ export function devApi() {
 
     if (path === '/api/library' && req.method === 'GET') {
       return json(res, 200, { uploads: state.uploads, storage: db() ? 'database' : 'memory' });
+    }
+
+    // Serve stored bytes the same way production does.
+    if (path.startsWith('/api/media/') && req.method === 'GET') {
+      const id = path.slice('/api/media/'.length);
+      const inMemory = state.media?.[id];
+      if (inMemory) {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', inMemory.mime);
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        return res.end(inMemory.buffer);
+      }
+      try {
+        const sql = db();
+        if (sql) {
+          await ensureSchema(sql);
+          const rows = await sql`SELECT data, mime, mime_type FROM uploads WHERE id = ${id}`;
+          if (rows.length && rows[0].data) {
+            const buf = Buffer.from(rows[0].data);
+            res.statusCode = 200;
+            res.setHeader('Content-Type', rows[0].mime_type || rows[0].mime || 'image/jpeg');
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+            return res.end(buf);
+          }
+        }
+      } catch { /* fall through to 404 */ }
+      return json(res, 404, { error: 'Not found' });
     }
 
     // --- admin gate -------------------------------------------------------
@@ -184,33 +251,56 @@ export function devApi() {
     }
 
     if (path === '/api/upload' && req.method === 'POST') {
-      const body = await readBody(req);
-      const { name = 'upload', mime = 'image/jpeg', dataUrl } = body;
-      if (!dataUrl || !String(dataUrl).startsWith('data:')) {
-        return json(res, 400, { error: 'Expected a base64 data URL.' });
+      let buffer, mime, name;
+      try {
+        const type = req.headers['content-type'] || '';
+        if (type.startsWith('multipart/form-data')) {
+          const file = await readMultipart(req);
+          buffer = file.buffer;
+          mime = file.mime;
+          name = file.filename;
+        } else {
+          const body = await readBody(req);
+          const { dataUrl, name: bodyName } = body;
+          if (!dataUrl || !String(dataUrl).startsWith('data:')) {
+            return json(res, 400, { error: 'Expected a base64 data URL.' });
+          }
+          const meta = /^data:([^;]+);base64,/.exec(dataUrl);
+          buffer = Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64');
+          mime = body.mime || meta?.[1] || 'image/jpeg';
+          name = bodyName || 'upload';
+        }
+      } catch (err) {
+        return json(res, err.message === 'Payload too large' ? 413 : 400, { error: err.message });
       }
+
       if (!/^image\/(png|jpe?g|webp|gif|avif|svg\+xml)$/.test(mime)) {
         return json(res, 415, { error: 'Only image files can be uploaded.' });
       }
-      const bytes = Math.round((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
-      if (bytes > 4_000_000) {
+      if (buffer.length > 4_000_000) {
         return json(res, 413, { error: 'Image is too large — keep uploads under 4 MB.' });
       }
+
+      const id = `u_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+      const url = `/api/media/${id}`;
       const upload = {
-        id: `u_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
-        url: dataUrl,
+        id,
+        url,
         name: String(name).slice(0, 160),
         mime,
-        bytes,
+        bytes: buffer.length,
         createdAt: new Date().toISOString(),
       };
       state.uploads = [upload, ...state.uploads];
+      state.media = state.media || {};
+      state.media[id] = { buffer, mime };
+
       try {
         const sql = db();
         if (sql) {
           await ensureSchema(sql);
-          await sql`INSERT INTO uploads (id, url, name, mime, bytes)
-            VALUES (${upload.id}, ${upload.url}, ${upload.name}, ${upload.mime}, ${upload.bytes})`;
+          await sql`INSERT INTO uploads (id, url, name, mime, mime_type, bytes, data)
+            VALUES (${id}, ${url}, ${upload.name}, ${mime}, ${mime}, ${buffer.length}, ${buffer})`;
         }
       } catch (err) {
         dbWarned = true;

@@ -73,10 +73,16 @@ export async function ensureSchema(sql) {
     featured   BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`;
+  // Uploads used to be stored as base64 data URLs. Keep the raw bytes and a
+  // mime type in separate columns so /api/media/[id] can stream them; `url`
+  // stays for rows created before this change.
+  await sql`ALTER TABLE uploads ADD COLUMN IF NOT EXISTS data BYTEA`;
+  await sql`ALTER TABLE uploads ADD COLUMN IF NOT EXISTS mime_type TEXT`;
+  await sql`ALTER TABLE uploads ALTER COLUMN url DROP NOT NULL`;
   await sql`CREATE INDEX IF NOT EXISTS projects_sort_idx ON projects (sort_order, created_at)`;
   await sql`CREATE TABLE IF NOT EXISTS uploads (
     id         TEXT PRIMARY KEY,
-    url        TEXT NOT NULL,
+    url        TEXT,
     name       TEXT NOT NULL,
     mime       TEXT NOT NULL,
     bytes      INTEGER NOT NULL,

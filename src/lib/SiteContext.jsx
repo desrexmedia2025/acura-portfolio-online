@@ -42,6 +42,32 @@ export function SiteProvider({ children }) {
     refresh();
   }, [refresh]);
 
+  // Keep every open tab current. A save on a phone shows up on a laptop (and
+  // on other visitors' screens) within a few seconds without a reload.
+  // Skipped while the tab is hidden to save quota, and refreshed on return.
+  useEffect(() => {
+    let cancelled = false;
+
+    const sync = () => {
+      if (!cancelled && document.visibilityState === 'visible') refresh();
+    };
+
+    const timer = window.setInterval(sync, 20000);
+
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
+    };
+  }, [refresh]);
+
   useEffect(() => {
     document.title = content?.seo?.title || 'Acurastudio';
     const meta = document.querySelector('meta[name="description"]');

@@ -24,12 +24,31 @@ export default async function handler(req, res) {
   await sql`DELETE FROM uploads WHERE id = ${id}`;
   await sql`UPDATE projects SET image_url = NULL WHERE image_url = ${url}`;
 
-  // Detach the image from the hero too, if it was in use there.
+  // Detach the image everywhere it is still referenced, so no page is left
+  // pointing at a URL that now 404s.
   const settings = await sql`SELECT value FROM settings WHERE key = 'content'`;
   if (settings.length) {
     const content = settings[0].value;
+    let changed = false;
+
     if (content?.hero?.heroImage === url) {
       content.hero.heroImage = '';
+      changed = true;
+    }
+
+    // Service media grids.
+    if (Array.isArray(content?.services)) {
+      for (const svc of content.services) {
+        if (!Array.isArray(svc?.media)) continue;
+        const kept = svc.media.filter((m) => m?.url !== url);
+        if (kept.length !== svc.media.length) {
+          svc.media = kept;
+          changed = true;
+        }
+      }
+    }
+
+    if (changed) {
       await sql`UPDATE settings SET value = ${JSON.stringify(content)}::jsonb, updated_at = NOW()
         WHERE key = 'content'`;
     }

@@ -99,14 +99,20 @@ export default async function handler(req, res) {
   }
   await ensureSchema(sql);
 
-  const dataUrl = `data:${mime};base64,${buffer.toString('base64')}`;
+  // Store the bytes, hand back a URL. Embedding the image as a base64 data URL
+  // put it inside the content JSON, which made every save huge, broke past
+  // Vercel's request-body cap, and re-downloaded it on every page load.
   const id = `u_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-  await sql`INSERT INTO uploads (id, url, name, mime, bytes)
-    VALUES (${id}, ${dataUrl}, ${String(name).slice(0, 160)}, ${mime}, ${buffer.length})`;
+  await sql`INSERT INTO uploads (id, name, mime, mime_type, bytes, data)
+    VALUES (${id}, ${String(name).slice(0, 160)}, ${mime}, ${mime}, ${buffer.length}, ${buffer})`;
+
+  const url = `/api/media/${id}`;
+  // Keep `url` as a convenience column for callers that read it directly.
+  await sql`UPDATE uploads SET url = ${url} WHERE id = ${id}`;
 
   return send(res, 201, {
     ok: true,
-    upload: { id, url: dataUrl, name, mime, bytes: buffer.length },
+    upload: { id, url, name, mime, bytes: buffer.length },
   });
 }
 

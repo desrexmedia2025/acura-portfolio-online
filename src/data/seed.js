@@ -1,0 +1,151 @@
+// Acurastudio — site content, seeded from code and fully editable in /admin.
+// Every string in here is a default: once the admin edits a field the stored
+// value wins. Keep this file plain JSON so the serverless API can import it.
+
+export const DEFAULT_CONTENT = {
+  brand: {
+    name: 'Acurastudio',
+    tagline: 'Media and tech',
+    location: 'Accra, Ghana',
+    logoText: 'ACURA',
+    logoSub: 'STUDIO',
+  },
+
+  hero: {
+    eyebrow: 'Creative studio · Accra, Ghana',
+    titleLead: 'We build the',
+    titleEm: 'look',
+    titleTail: 'and the launch.',
+    lede:
+      'Acurastudio is a media and technology studio in Accra. We design and build websites, craft brands, and shoot the photography, video and media that make them feel real.',
+    primaryCta: { label: 'See the work', href: '#work' },
+    secondaryCta: { label: 'Start a project', href: '#contact' },
+    stats: [
+      { value: '6', label: 'Disciplines under one roof' },
+      { value: '40+', label: 'Projects delivered' },
+      { value: '5.0', label: 'Client rating' },
+    ],
+    heroImage: '/seed/hero-studio.jpg',
+    heroImageCaption: 'Inside the studio — Accra',
+  },
+
+  about: {
+    eyebrow: 'The studio',
+    title: 'Media and tech, in the same room.',
+    body:
+      'Most brands hire a designer, then a developer, then a photographer — and hope it holds together. Acurastudio keeps all three in-house, so a website, its brand and the media that fills it are made by one team with one point of view. We work with businesses, schools, artists and organisations across Ghana and beyond.',
+    points: [
+      { title: 'One team, end to end', body: 'Brand, code and camera under one roof — nothing gets lost in handover.' },
+      { title: 'Built for Ghana', body: 'Fast on the networks and devices people here actually use.' },
+      { title: 'Made to be seen', body: 'Work that is photographed, filmed and launched, not just delivered.' },
+    ],
+  },
+
+  services: [
+    { title: 'Web Development', note: 'Fast, responsive websites, storefronts and platforms.', detail: 'Design and build, from a single landing page to a full data platform with payments and dashboards.' },
+    { title: 'Graphic Design', note: 'Logos, brand identities, flyers and social artwork.', detail: 'Identity systems, campaign artwork and print — everything a brand needs to look consistent everywhere.' },
+    { title: 'Media Shots', note: 'Social-first stills and content packages.', detail: 'Scroll-stopping image sets for launches, products and profiles, delivered ready for the feed.' },
+    { title: 'Videography', note: 'Films, adverts, event coverage and reels.', detail: 'Concept, shoot and edit — from a 30-second reel to a full brand film or event coverage.' },
+    { title: 'Photography', note: 'Portraits, products, events and editorial.', detail: 'Studio or location, lit and directed, delivered retouched and ready for web, print and press.' },
+    { title: 'More', note: 'SMS, data platforms, AFA registration, source code.', detail: 'The everyday digital services that keep businesses running — ask us what you need.' },
+  ],
+
+  process: [
+    { step: '01', title: 'Talk it through', body: 'You tell us what you are building and who it is for. We ask the questions that shape the brief.' },
+    { step: '02', title: 'Plan and design', body: 'We map the solution and design the look, so you see where it is going before we build.' },
+    { step: '03', title: 'Build and shoot', body: 'Development and production run together with regular updates, tested on the devices your customers use.' },
+    { step: '04', title: 'Launch and support', body: 'We go live and stay with you after — fixes, maintenance and the next round of work.' },
+  ],
+
+  contact: {
+    eyebrow: 'Start a project',
+    title: 'Want us to build yours next?',
+    body: 'Tell us what you are working on. We reply within 24 hours, usually much sooner.',
+    email: 'hello@acurastudio.com',
+    phone: '+233 20 000 0000',
+    whatsapp: '+233 20 000 0000',
+    whatsappNumber: '233200000000',
+    address: 'Accra, Ghana',
+    socials: [
+      { label: 'TikTok', href: 'https://www.tiktok.com/@acurastudio' },
+      { label: 'Instagram', href: '' },
+      { label: 'Behance', href: '' },
+    ],
+  },
+
+  seo: {
+    title: 'Acurastudio — Web, brand, photo & film in Accra',
+    description:
+      'Acurastudio is a media and technology studio in Accra, Ghana. Web development, graphic design, media shots, videography and photography under one roof.',
+  },
+
+  footerNote: 'Media and tech · Accra, Ghana',
+};
+
+// Studio work shown before the admin adds anything of their own.
+export const DEFAULT_PROJECTS = [
+  {
+    id: 'seed-01-web',
+    title: 'Sankofa Pay',
+    category: 'web',
+    scope: 'Fintech platform',
+    blurb:
+      'A money-transfer platform for a Ghanaian fintech — wallet, transfers and a clean dashboard built for mobile money first.',
+    imageUrl: '/seed/web-platform.jpg',
+    order: 1,
+    featured: true,
+  },
+  {
+    id: 'seed-02-design',
+    title: 'Adinkra Coffee',
+    category: 'design',
+    scope: 'Brand identity',
+    blurb:
+      'Identity, packaging and shop signage for a specialty coffee brand, built on warm neutrals and a single lime accent.',
+    imageUrl: '/seed/graphic-identity.jpg',
+    order: 2,
+    featured: false,
+  },
+  {
+    id: 'seed-03-photo',
+    title: 'Portraits of Accra',
+    category: 'photography',
+    scope: 'Editorial portrait series',
+    blurb:
+      'An editorial portrait series shot on location around Accra — natural light, film cameras, real people.',
+    imageUrl: '/seed/photography-portrait.jpg',
+    order: 3,
+    featured: false,
+  },
+  {
+    id: 'seed-04-video',
+    title: 'Night Market Film',
+    category: 'videography',
+    scope: 'Brand film',
+    blurb:
+      'A short brand film shot at dusk across Accra — gimbal work, practical light and a crew that moves fast.',
+    imageUrl: '/seed/videography-set.jpg',
+    order: 4,
+    featured: false,
+  },
+  {
+    id: 'seed-05-media',
+    title: 'Creative Week Coverage',
+    category: 'media',
+    scope: 'Event media',
+    blurb:
+      'Photo and video coverage of a creative industry week — stage, backstage and the after-party, delivered daily.',
+    imageUrl: '/seed/media-event.jpg',
+    order: 5,
+    featured: false,
+  },
+];
+
+export const DEFAULT_CATEGORIES = [
+  { id: 'web', label: 'Web Development' },
+  { id: 'design', label: 'Graphic Design' },
+  { id: 'media', label: 'Media Shots' },
+  { id: 'videography', label: 'Videography' },
+  { id: 'photography', label: 'Photography' },
+  { id: 'more', label: 'More' },
+];

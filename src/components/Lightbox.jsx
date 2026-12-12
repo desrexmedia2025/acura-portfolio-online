@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import ProjectImage from './ProjectImage';
-import { projects } from '../data/projects';
+import { categoryLabel } from '../lib/SiteContext';
 
-export default function Lightbox({ project, onClose, onPrev, onNext }) {
+export default function Lightbox({ project, total, onClose, onPrev, onNext }) {
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === 'Escape') onClose();
@@ -22,15 +22,13 @@ export default function Lightbox({ project, onClose, onPrev, onNext }) {
       <button type="button" className="lightbox__scrim" onClick={onClose} aria-label="Close project" />
       <div className="lightbox__panel">
         <header className="lightbox__bar">
-          <span className="lightbox__index">
-            {String(project.index).padStart(2, '0')} / {projects.length}
-          </span>
+          <span className="lightbox__index">{categoryLabel(project.category)}</span>
           <div className="lightbox__nav">
             <button type="button" onClick={onPrev} aria-label="Previous project">
-              ← Prev
+              ←
             </button>
             <button type="button" onClick={onNext} aria-label="Next project">
-              Next →
+              →
             </button>
             <button type="button" className="lightbox__close" onClick={onClose} aria-label="Close">
               Close ✕
@@ -44,29 +42,22 @@ export default function Lightbox({ project, onClose, onPrev, onNext }) {
           </figure>
 
           <div className="lightbox__detail">
-            <span className="eyebrow">{project.categoryLabel}</span>
+            <span className="eyebrow">
+              {String(project.order ?? '').padStart(2, '0')} / {total}
+            </span>
             <h2>{project.title}</h2>
             <p className="lightbox__blurb">{project.blurb}</p>
             <dl className="lightbox__facts">
               <div>
                 <dt>Discipline</dt>
-                <dd>{project.scope}</dd>
+                <dd>{project.scope || categoryLabel(project.category)}</dd>
               </div>
               <div>
                 <dt>Studio</dt>
-                <dd>Fripal Solutions, Tema</dd>
-              </div>
-              <div>
-                <dt>Delivered</dt>
-                <dd>Client project</dd>
+                <dd>Acurastudio · Accra</dd>
               </div>
             </dl>
-            <a
-              className="btn btn--solid"
-              href="https://fripalsolutions.online/contact"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
+            <a className="btn btn--solid" href="#contact" onClick={onClose}>
               Start a project like this
             </a>
           </div>

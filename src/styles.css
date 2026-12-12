@@ -447,6 +447,137 @@ p {
   }
 }
 
+/* ------------------------------ Page head ------------------------------- */
+
+.page-head {
+  padding-block: clamp(2.6rem, 6vw, 4.6rem) clamp(1.4rem, 3vw, 2.2rem);
+}
+.page-head__copy {
+  display: grid;
+  gap: 1rem;
+  max-width: 62ch;
+}
+.page-head__title {
+  font-size: clamp(2.6rem, 6.6vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  max-width: 20ch;
+}
+.page-head__lede {
+  color: var(--muted);
+  font-size: clamp(1rem, 0.5vw + 0.9rem, 1.13rem);
+  max-width: 58ch;
+}
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+/* Section pages sit under the page head, so trim their own lead-in space. */
+.page-head + .services,
+.page-head + .about,
+.page-head + .process,
+.page-head + .contact--page {
+  padding-top: 0;
+}
+.page-head + .contact--page {
+  background: transparent;
+  color: var(--ink);
+}
+.page-head + .contact--page .eyebrow {
+  color: var(--muted);
+}
+
+/* ---------------------------- Home: explore ----------------------------- */
+
+.home__next {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--ink-line);
+}
+.home__next-copy h2 {
+  margin: 0.7rem 0 0.6rem;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+}
+.home__next-copy p {
+  color: var(--muted);
+  max-width: 42ch;
+}
+.home__next-links {
+  display: grid;
+}
+.home__next-links a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: clamp(0.95rem, 2vw, 1.35rem);
+  border-top: 1px solid var(--ink-line);
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: padding-left 0.3s var(--ease), color 0.3s var(--ease);
+}
+.home__next-links a:last-child {
+  border-bottom: 1px solid var(--ink-line);
+}
+.home__next-links a:hover {
+  padding-left: 0.6rem;
+  color: var(--ink);
+}
+.home__next-links a > span[aria-hidden] {
+  color: var(--muted);
+  transition: transform 0.3s var(--ease), color 0.3s var(--ease);
+}
+.home__next-links a:hover > span[aria-hidden] {
+  transform: translateX(4px);
+  color: var(--ink);
+}
+
+/* --------------------------- Contact band ------------------------------- */
+
+.contact-block {
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(2.8rem, 6vw, 5rem);
+  border-top: 1px solid var(--ink-line);
+}
+.contact-block .eyebrow {
+  color: var(--muted-light);
+}
+.contact-block h2 {
+  margin: 0.7rem 0 0.8rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+  max-width: 22ch;
+}
+.contact-block p {
+  color: var(--muted-light);
+  max-width: 46ch;
+}
+
+/* ------------------------------ Footer links ---------------------------- */
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  font-size: 0.82rem;
+}
+.footer__links a {
+  color: inherit;
+  transition: color 0.25s var(--ease);
+}
+.footer__links a:hover {
+  color: var(--lime);
+}
+
 /* -------------------------------- Hero ---------------------------------- */
 
 .hero {

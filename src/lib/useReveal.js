@@ -35,8 +35,16 @@ export function useReveal(deps = []) {
 
     nodes.forEach((node) => observer.observe(node));
 
-    // Safety net: never leave content permanently hidden.
-    const timer = window.setTimeout(showAll, 2000);
+    // Safety net: anything already in or above the viewport must never stay
+    // hidden. Elements further down are deliberately left for the observer,
+    // otherwise a blanket reveal here would cancel every scroll animation.
+    const revealAboveFold = () =>
+      nodes.forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) node.classList.add('is-in');
+      });
+
+    const timer = window.setTimeout(revealAboveFold, 1200);
 
     return () => {
       window.clearTimeout(timer);

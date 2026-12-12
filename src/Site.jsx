@@ -4,6 +4,7 @@ import Topbar from './components/Topbar';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
 import { useScrollProgress, useParallax } from './lib/useMotion';
+import { useReveal } from './lib/useReveal';
 
 /**
  * Shared shell for every public page: skip link, glass navbar, routed
@@ -14,6 +15,9 @@ export default function Site() {
 
   useScrollProgress();
   useParallax();
+  // Runs on every route. Individual pages used to call this themselves, which
+  // meant any page that forgot left its content stuck at opacity 0.
+  useReveal([pathname]);
 
   useEffect(() => {
     if (hash) {

@@ -180,95 +180,216 @@ p {
   color: var(--paper);
 }
 
-/* ------------------------------- Topbar --------------------------------- */
+/* ------------------------------- Topbar ---------------------------------
+   Layout: logo left · nav centred · CTA right (per the studio reference).
+   The active link sits in a tinted pill; the CTA is a filled pill.
+   ------------------------------------------------------------------------ */
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 1.5rem;
-  padding: 0.85rem var(--pad);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);
-  border-bottom: 1px solid var(--paper-dim);
+  gap: 1rem;
+  padding: 0.7rem clamp(1rem, 3vw, 2.6rem);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.topbar.is-scrolled {
+  border-bottom-color: var(--paper-dim);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
 }
 
+/* --- brand --- */
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  margin-right: auto;
+  gap: 0.6rem;
+  justify-self: start;
+  min-width: 0;
 }
 .brand__mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   background: var(--lime);
   color: var(--ink);
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1rem;
   letter-spacing: -0.04em;
+  flex: none;
 }
 .brand__text {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
+  gap: 0.4rem;
   line-height: 1.1;
+  min-width: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
 }
 .brand__text strong {
-  font-size: 0.82rem;
-  letter-spacing: 0.09em;
-  font-weight: 700;
+  font-weight: 800;
+  color: var(--ink);
 }
-.brand__text small {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
+.brand__text b {
+  font-weight: 500;
   color: var(--muted);
 }
 
+/* --- centred nav --- */
 .topbar__nav {
+  justify-self: center;
   display: flex;
-  gap: clamp(0.9rem, 2vw, 1.9rem);
-  font-size: 0.86rem;
-  font-weight: 500;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.22rem;
+  border-radius: 999px;
 }
 .topbar__nav a {
-  position: relative;
-  padding-block: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.52em 1.05em;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #464b40;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease), background 0.25s var(--ease);
 }
-.topbar__nav a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 1.5px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.35s var(--ease);
+.topbar__nav a:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--lime) 18%, transparent);
 }
-.topbar__nav a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.topbar__nav a.is-active {
+  color: var(--ink);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--lime) 42%, transparent);
 }
 
+/* --- CTA pill --- */
 .topbar__cta {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   padding: 0.62em 1.15em;
   border-radius: 999px;
   background: var(--ink);
   color: var(--paper);
   font-size: 0.8rem;
   font-weight: 600;
-  transition: background 0.25s var(--ease);
+  white-space: nowrap;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+.topbar__cta svg {
+  flex: none;
+  opacity: 0.9;
 }
 .topbar__cta:hover {
   background: var(--lime);
   color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* --- mobile menu button (hidden on desktop) --- */
+.topbar__menu {
+  display: none;
+  justify-self: end;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--paper-dim);
+  border-radius: 10px;
+  background: transparent;
+  padding: 0;
+  place-items: center;
+}
+.topbar__menu span {
+  display: block;
+  width: 15px;
+  height: 1.6px;
+  background: var(--ink);
+  position: relative;
+}
+.topbar__menu span::before,
+.topbar__menu span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 15px;
+  height: 1.6px;
+  background: var(--ink);
+}
+.topbar__menu span::before {
+  top: -5px;
+}
+.topbar__menu span::after {
+  top: 5px;
+}
+
+/* --- mobile drawer --- */
+.topbar__drawer {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .topbar__nav,
+  .topbar__cta {
+    display: none;
+  }
+  .topbar__menu {
+    display: grid;
+  }
+
+  .topbar__drawer {
+    display: grid;
+    gap: 0.15rem;
+    position: sticky;
+    top: 56px;
+    z-index: 39;
+    padding: 0.6rem clamp(1rem, 3vw, 2.6rem) 1rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--paper-dim);
+  }
+  .topbar__drawer a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75em 0.2em;
+    border-bottom: 1px solid var(--paper-dim);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #464b40;
+  }
+  .topbar__drawer a.is-active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .topbar__drawer a:last-of-type {
+    border-bottom: 0;
+  }
+  .topbar__drawer .topbar__drawer-cta {
+    margin-top: 0.5rem;
+    justify-content: center;
+    padding: 0.85em 1.15em;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
 }
 
 /* -------------------------------- Hero ---------------------------------- */

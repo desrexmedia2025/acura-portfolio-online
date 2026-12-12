@@ -54,6 +54,22 @@ const STEPS = [
       return next;
     },
   },
+  {
+    from: 2,
+    label: 'Make the hero status badges read like a studio, not analytics',
+    apply(content) {
+      const seed = DEFAULT_CONTENT;
+      if (!content.hero) return content;
+      return {
+        ...content,
+        hero: {
+          ...content.hero,
+          floatingBadge: seed.hero.floatingBadge,
+          ratingBadge: seed.hero.ratingBadge,
+        },
+      };
+    },
+  },
 ];
 
 export const CURRENT_VERSION = DEFAULT_CONTENT.contentVersion ?? 1;

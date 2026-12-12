@@ -65,7 +65,7 @@ export default function HomePanel({ content, onSaved, notify }) {
           <div className="grid-2">
             <Text label="Badge above the title" value={draft.hero?.badge} onChange={(v) => set('hero.badge', v)} />
             <Text
-              label="Floating badge (top of card deck)"
+              label="Badge — top of the hero card deck"
               value={draft.hero?.floatingBadge}
               onChange={(v) => set('hero.floatingBadge', v)}
             />
@@ -86,7 +86,7 @@ export default function HomePanel({ content, onSaved, notify }) {
               hint="Use /contact for a page, or https://wa.me/… for an external link."
             />
             <Text label="Secondary button label" value={draft.hero?.secondaryCta?.label} onChange={(v) => set('hero.secondaryCta.label', v)} />
-            <Text label="Rating badge (bottom of card deck)" value={draft.hero?.ratingBadge} onChange={(v) => set('hero.ratingBadge', v)} />
+            <Text label="Badge — bottom of the hero card deck" value={draft.hero?.ratingBadge} onChange={(v) => set('hero.ratingBadge', v)} />
           </div>
 
           <Repeatable

@@ -5,7 +5,7 @@
 export const DEFAULT_CONTENT = {
   // Bumped when the shape or the defaults of a section change materially.
   // Stored content below this version is migrated forward on read.
-  contentVersion: 2,
+  contentVersion: 3,
 
   brand: {
     name: 'Acurastudio',
@@ -35,8 +35,8 @@ export const DEFAULT_CONTENT = {
 
     // Home hero presentation (inspired by the reference layout).
     badge: 'Professional IT Solutions',
-    floatingBadge: 'Project delivered',
-    ratingBadge: '5.0 client rating',
+    floatingBadge: 'Shot on set, Accra',
+    ratingBadge: 'Film · Photo · Brand',
     trust: [
       { icon: 'check', label: 'Brand, code & camera in house' },
       { icon: 'shield', label: 'Fixed quote before we start' },

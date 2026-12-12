@@ -60,7 +60,7 @@ export default function Hero({ hero, whatsappHref }) {
         <div className="hero2__deck" data-reveal="scale" data-parallax="0.06">
           {hero.floatingBadge && (
             <span className="hero2__float hero2__float--tl">
-              <Icon name="check" size={14} />
+              <Icon name="camera" size={14} />
               {hero.floatingBadge}
             </span>
           )}
@@ -79,7 +79,7 @@ export default function Hero({ hero, whatsappHref }) {
 
           {hero.ratingBadge && (
             <span className="hero2__float hero2__float--br">
-              <Icon name="star" size={14} />
+              <Icon name="video" size={14} />
               {hero.ratingBadge}
             </span>
           )}

@@ -74,6 +74,11 @@ export function devApi() {
     if (path === '/api/content' && req.method === 'GET') return json(res, 200, statePayload());
 
     // Public: the admin library picker and any client may read the upload list.
+    // Public: signing out is client-side only, so this is just an ack.
+    if (path === '/api/admin/logout' && req.method === 'POST') {
+      return json(res, 200, { ok: true });
+    }
+
     if (path === '/api/library' && req.method === 'GET') {
       return json(res, 200, { uploads: state.uploads, storage: db() ? 'database' : 'memory' });
     }
@@ -90,7 +95,9 @@ export function devApi() {
       return json(res, 401, { error: 'Incorrect password.' });
     }
 
-    if (path === '/api/admin/login' && req.method === 'POST') return json(res, 200, { ok: true });
+    if (path === '/api/admin/login' && req.method === 'POST') {
+      return json(res, 200, { ok: true, storage: db() ? 'database' : 'memory' });
+    }
     if (path === '/api/admin/logout' && req.method === 'POST') return json(res, 200, { ok: true });
 
     if (path === '/api/admin/content') {

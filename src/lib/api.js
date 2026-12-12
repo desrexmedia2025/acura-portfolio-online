@@ -33,7 +33,21 @@ async function request(path, { method = 'GET', body, admin = false } = {}) {
 export const fetchSite = () => request('/api/content');
 
 // --- admin --------------------------------------------------------------
-export const checkLogin = () => request('/api/admin/login', { method: 'POST', admin: true });
+// Verify the password against an endpoint that does the real check.
+// /api/admin/content is authoritative and always deployed, so a successful
+// read there proves the password is right even if the login route is stale.
+export const checkLogin = async () => {
+  try {
+    await request('/api/admin/content', { admin: true });
+    return { ok: true };
+  } catch (err) {
+    // Older deployments may not expose that route; fall back to the login ack.
+    if (err.status === 404 || err.status === 405) {
+      return request('/api/admin/login', { method: 'POST', admin: true });
+    }
+    throw err;
+  }
+};
 export const saveContent = (content) =>
   request('/api/admin/content', { method: 'PUT', body: { content }, admin: true });
 export const createProject = (project) =>

@@ -27,6 +27,22 @@ export const DEFAULT_CONTENT = {
     ],
     heroImage: '/seed/hero-studio.jpg',
     heroImageCaption: 'Inside the studio — Accra',
+
+    // Home hero presentation (inspired by the reference layout).
+    badge: 'Professional IT Solutions',
+    floatingBadge: 'Project delivered',
+    ratingBadge: '5.0 client rating',
+    trust: [
+      { icon: 'check', label: '100% Satisfaction' },
+      { icon: 'bolt', label: 'On-time Delivery' },
+      { icon: 'shield', label: 'Affordable Pricing' },
+    ],
+    cards: [
+      { icon: 'code', title: 'Web Development', note: 'Fast, modern sites' },
+      { icon: 'palette', title: 'Graphics Design', note: 'Brands that stand out' },
+      { icon: 'mobile', title: 'Mobile Apps', note: 'Android & iOS' },
+      { icon: 'growth', title: 'Digital Growth', note: 'Built to scale' },
+    ],
   },
 
   about: {
@@ -70,6 +86,80 @@ export const DEFAULT_CONTENT = {
       { label: 'TikTok', href: 'https://www.tiktok.com/@acurastudio' },
       { label: 'Instagram', href: '' },
       { label: 'Behance', href: '' },
+    ],
+  },
+
+  // The three headline disciplines shown as large cards on the home page.
+  coreServices: {
+    eyebrow: 'Our Core Services',
+    title: 'Our Core',
+    titleEm: 'Services',
+    lede: 'We provide end-to-end digital solutions tailored to your business needs.',
+    items: [
+      {
+        icon: 'code',
+        title: 'Web Development',
+        body: 'Fast, responsive and modern websites built to convert visitors into customers and represent your brand online.',
+      },
+      {
+        icon: 'palette',
+        title: 'Graphics Design',
+        body: 'Creative logos, brand identities, flyers and social media graphics that make your business memorable and professional.',
+      },
+      {
+        icon: 'mobile',
+        title: 'Mobile App Development',
+        body: 'Custom Android and iOS apps that solve real problems and give your customers the best mobile experience.',
+      },
+    ],
+  },
+
+  // The wider everyday offering, shown as a compact icon grid.
+  everyday: {
+    eyebrow: 'More services',
+    title: 'Everyday',
+    titleEm: 'Digital Services',
+    lede: 'Beyond web, mobile and design, we also provide these everyday digital services.',
+    items: [
+      { icon: 'chat', title: 'SMS Gateway', body: 'Reliable bulk SMS gateway solutions for businesses to reach their customers instantly.' },
+      { icon: 'wifi', title: 'Data Bundle', body: 'Affordable data bundles for all networks, delivered fast and hassle-free.' },
+      { icon: 'shield', title: 'AFA Registration', body: 'Quick and accurate AFA registration services handled for you from start to finish.' },
+      { icon: 'graduation', title: 'BECE & WASSCE Results', body: 'Check and retrieve BECE and WASSCE results quickly and securely.' },
+      { icon: 'user', title: 'Subscriptions & Premium Accounts', body: 'Access to trusted subscriptions and premium accounts at affordable rates.' },
+      { icon: 'box', title: 'Source Code', body: 'Ready-made and custom source code for websites, apps and school/business systems.' },
+    ],
+  },
+
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Frequently Asked',
+    titleEm: 'Questions',
+    lede: '',
+    items: [
+      {
+        q: 'How long does it take to build a website?',
+        a: 'It depends on the type of website. A simple business website takes about 3–7 days, while a more complex web application can take 2–4 weeks. We always discuss timelines with you before starting.',
+      },
+      {
+        q: 'How much does a website cost?',
+        a: 'Cost depends on scope — number of pages, custom features, content and integrations. Send us a short brief and we will come back with a fixed quote before any work begins.',
+      },
+      {
+        q: 'What information do I need to provide to start a project?',
+        a: 'Your business name and what you do, the pages or screens you need, any branding or logos you already have, and a few examples of sites you like. That is enough to get moving.',
+      },
+      {
+        q: 'Do you offer website maintenance after delivery?',
+        a: 'Yes. We stay with you after launch — fixes, updates, new content and the next round of features. Tell us what you need and we will set up a simple support arrangement.',
+      },
+      {
+        q: 'Can you redesign my existing website?',
+        a: 'Yes. We can rebuild the look and structure while keeping the content and search visibility you already have, or move it onto a faster, more modern setup.',
+      },
+      {
+        q: 'Do you build mobile apps for both Android and iPhone?',
+        a: 'Yes. We build for Android and iOS, from simple utility apps to full platforms with accounts, payments and dashboards.',
+      },
     ],
   },
 

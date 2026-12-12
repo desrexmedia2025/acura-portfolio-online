@@ -4,6 +4,11 @@ import ProjectCard from '../components/ProjectCard';
 import Lightbox from '../components/Lightbox';
 import { useReveal } from '../lib/useReveal';
 import { categoryLabel, useSite } from '../lib/SiteContext';
+import Hero from '../components/Hero';
+import ServicesSection from '../components/ServicesSection';
+import EverydayServices from '../components/EverydayServices';
+import Faq from '../components/Faq';
+import ContactBand from '../components/ContactBand';
 
 export default function Home() {
   const { content, projects, categories, loading } = useSite();
@@ -41,55 +46,11 @@ export default function Home() {
     setOpenId(projects[(openIndex + delta + projects.length) % projects.length].id);
   };
 
-  const { hero, services } = content;
+  const { hero, services, coreServices, everyday, faq } = content;
 
   return (
     <>
-      <section className="hero wrap">
-        <div className="hero__intro" data-reveal>
-          <span className="eyebrow">{hero.eyebrow}</span>
-          <h1 className="hero__title">
-            {hero.titleLead} <em>{hero.titleEm}</em> {hero.titleTail}
-          </h1>
-          <p className="hero__lede">{hero.lede}</p>
-          <div className="hero__actions">
-            <a className="btn btn--solid" href={hero.primaryCta?.href || '#work'}>
-              {hero.primaryCta?.label || 'See the work'}
-            </a>
-            <Link className="btn btn--ghost" to="/contact">
-              {hero.secondaryCta?.label || 'Start a project'}
-            </Link>
-          </div>
-        </div>
-
-        <aside className="hero__stats" data-reveal>
-          {hero.stats?.map((stat) => (
-            <div className="stat" key={stat.label}>
-              <span className="stat__value">{stat.value}</span>
-              <span className="stat__label">{stat.label}</span>
-            </div>
-          ))}
-        </aside>
-
-        {hero.heroImage && (
-          <figure className="hero__feature" data-reveal>
-            <img
-              className="hero__feature-img"
-              src={hero.heroImage}
-              alt={hero.heroImageCaption || 'Acurastudio work'}
-              loading="eager"
-              decoding="async"
-            />
-            {hero.heroImageCaption && (
-              <figcaption className="hero__feature-cap">
-                <span className="eyebrow">Studio</span>
-                <span>{hero.heroImageCaption}</span>
-              </figcaption>
-            )}
-          </figure>
-        )}
-      </section>
-
+      <Hero hero={hero} />
       <div className="marquee" aria-hidden="true">
         <div className="marquee__track">
           {[0, 1].map((i) => (
@@ -193,6 +154,16 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      <ServicesSection data={coreServices} />
+      <EverydayServices data={everyday} />
+      <Faq data={faq} />
+
+      <ContactBand
+        eyebrow="Start a project"
+        title="Ready to start your project?"
+        body="Let's talk about your ideas and build something amazing together."
+      />
 
       <section className="home__next wrap">
         <div className="home__next-copy" data-reveal>

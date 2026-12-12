@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Topbar from './components/Topbar';
 import Footer from './components/Footer';
+import FloatingActions from './components/FloatingActions';
 
 /**
  * Shared shell for every public page: skip link, glass navbar, routed
@@ -34,6 +35,7 @@ export default function Site() {
       </main>
 
       <Footer />
+      <FloatingActions />
     </div>
   );
 }

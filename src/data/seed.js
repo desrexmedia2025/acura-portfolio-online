@@ -5,7 +5,7 @@
 export const DEFAULT_CONTENT = {
   // Bumped when the shape or the defaults of a section change materially.
   // Stored content below this version is migrated forward on read.
-  contentVersion: 5,
+  contentVersion: 6,
 
   brand: {
     name: 'Acurastudio',
@@ -62,6 +62,16 @@ export const DEFAULT_CONTENT = {
     ],
   },
 
+  // Labels for the project filter chips. Editable so the admin stays the
+  // source of truth for every string on the site.
+  categories: [
+    { id: 'web', label: 'Web Development' },
+    { id: 'design', label: 'Graphic Design' },
+    { id: 'media', label: 'Media Shots' },
+    { id: 'videography', label: 'Videography' },
+    { id: 'photography', label: 'Photography' },
+    { id: 'more', label: 'More' },
+  ],
   services: [
     {
       icon: 'code',
@@ -322,11 +332,4 @@ export const DEFAULT_PROJECTS = [
   },
 ];
 
-export const DEFAULT_CATEGORIES = [
-  { id: 'web', label: 'Web Development' },
-  { id: 'design', label: 'Graphic Design' },
-  { id: 'media', label: 'Media Shots' },
-  { id: 'videography', label: 'Videography' },
-  { id: 'photography', label: 'Photography' },
-  { id: 'more', label: 'More' },
-];
+export const DEFAULT_CATEGORIES = DEFAULT_CONTENT.categories;

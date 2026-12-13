@@ -125,6 +125,32 @@ export default function ContentPanel({ content, onSaved, notify }) {
         </section>
 
         <section className="group">
+          <h3>Project filters</h3>
+          <p className="hint">
+            The labels on the filter chips above the work grid. The id stays fixed so existing
+            projects keep their category — change the label freely.
+          </p>
+          <Repeatable
+            label="Filter chips"
+            items={draft.categories}
+            addLabel="Add filter"
+            blank={{ id: '', label: '' }}
+            onChange={(items) => set('categories', items)}
+            render={(item, i, update) => (
+              <div className="grid-2">
+                <Text label="Label" value={item.label} onChange={(v) => update({ label: v })} />
+                <Text
+                  label="Id"
+                  value={item.id}
+                  onChange={(v) => update({ id: v.trim().toLowerCase().replace(/\s+/g, '-') })}
+                  hint="Matches the project's category."
+                />
+              </div>
+            )}
+          />
+        </section>
+
+        <section className="group">
           <h3>Services</h3>
           <Repeatable
             label="Disciplines"

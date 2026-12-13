@@ -32,6 +32,14 @@ async function request(path, { method = 'GET', body, admin = false } = {}) {
 // --- public -------------------------------------------------------------
 export const fetchSite = () => request('/api/content');
 
+/** Cheap change probe — returns a short stamp that moves when content is saved. */
+export const fetchRevision = async () => {
+  const res = await fetch('/api/revision', { cache: 'no-store' });
+  if (!res.ok) throw new Error(`revision ${res.status}`);
+  const { revision } = await res.json();
+  return revision;
+};
+
 // --- admin --------------------------------------------------------------
 // Verify the password against an endpoint that does the real check.
 // /api/admin/content is authoritative and always deployed, so a successful
@@ -48,8 +56,12 @@ export const checkLogin = async () => {
     throw err;
   }
 };
-export const saveContent = (content) =>
-  request('/api/admin/content', { method: 'PUT', body: { content }, admin: true });
+export const saveContent = (content, baseVersion) =>
+  request('/api/admin/content', {
+    method: 'PUT',
+    body: { content, baseVersion: baseVersion ?? content?.contentVersion ?? null },
+    admin: true,
+  });
 export const createProject = (project) =>
   request('/api/projects', { method: 'POST', body: project, admin: true });
 export const updateProject = (id, patch) =>

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { DEFAULT_CATEGORIES, DEFAULT_CONTENT, DEFAULT_PROJECTS } from '../data/seed';
-import { fetchSite } from './api';
+import { fetchRevision, fetchSite } from './api';
 
 const SiteContext = createContext(null);
 
@@ -21,6 +21,7 @@ export function SiteProvider({ children }) {
   const [projects, setProjects] = useState(DEFAULT_PROJECTS);
   const [storage, setStorage] = useState('seed');
   const [loading, setLoading] = useState(true);
+  const [liveDraft, setLiveDraft] = useState(false);
 
   const refresh = useCallback(async () => {
     try {
@@ -42,20 +43,55 @@ export function SiteProvider({ children }) {
     refresh();
   }, [refresh]);
 
-  // Keep every open tab current. A save on a phone shows up on a laptop (and
-  // on other visitors' screens) within a few seconds without a reload.
-  // Skipped while the tab is hidden to save quota, and refreshed on return.
+  // The admin is the master copy. Every open screen watches a tiny revision
+  // endpoint and refetches only when the stamp moves, so an edit made on a
+  // phone reaches a laptop (and any visitor's browser) within a few seconds.
+  // While the admin editor is open it keeps its own draft, so we stop pushing
+  // updates into it — otherwise someone's half-finished edit would be wiped.
   useEffect(() => {
     let cancelled = false;
+    let stamp = null;
+    let inFlight = false;
 
-    const sync = () => {
-      if (!cancelled && document.visibilityState === 'visible') refresh();
+    const editing = () => {
+      try {
+        return window.location.pathname.startsWith('/admin');
+      } catch {
+        return false;
+      }
     };
 
-    const timer = window.setInterval(sync, 20000);
+    const check = async ({ force = false } = {}) => {
+      if (cancelled || inFlight) return;
+      if (document.visibilityState !== 'visible') return;
+      if (editing()) return;
+      inFlight = true;
+      try {
+        const next = await fetchRevision();
+        if (cancelled) return;
+        if (stamp === null) {
+          stamp = next;
+          // First probe after mount: content is already loaded, nothing to do.
+          return;
+        }
+        if (next !== stamp || force) {
+          stamp = next;
+          await refresh();
+          setLiveDraft(true);
+          window.setTimeout(() => setLiveDraft(false), 2400);
+        }
+      } catch {
+        /* offline or transient — try again on the next tick */
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    check();
+    const timer = window.setInterval(check, 10000);
 
     const onVisible = () => {
-      if (document.visibilityState === 'visible') refresh();
+      if (document.visibilityState === 'visible') check({ force: true });
     };
     document.addEventListener('visibilitychange', onVisible);
     window.addEventListener('focus', onVisible);
@@ -76,12 +112,13 @@ export function SiteProvider({ children }) {
 
   const categories = useMemo(() => {
     const used = new Set(projects.map((p) => p.category));
-    return DEFAULT_CATEGORIES.filter((c) => used.has(c.id));
-  }, [projects]);
+    const list = Array.isArray(content?.categories) ? content.categories : DEFAULT_CATEGORIES;
+    return list.filter((c) => used.has(c.id));
+  }, [projects, content?.categories]);
 
   const value = useMemo(
-    () => ({ content, projects, categories, storage, loading, refresh, setContent }),
-    [content, projects, categories, storage, loading, refresh]
+    () => ({ content, projects, categories, storage, loading, liveDraft, refresh, setContent }),
+    [content, projects, categories, storage, loading, liveDraft, refresh]
   );
 
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;

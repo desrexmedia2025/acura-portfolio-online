@@ -11,6 +11,11 @@ export function devApi() {
     content: structuredClone(DEFAULT_CONTENT),
     projects: structuredClone(DEFAULT_PROJECTS),
     uploads: [],
+    revision: 1,
+  };
+
+  const bumpRevision = () => {
+    state.revision += 1;
   };
 
   let dbWarned = false;
@@ -107,6 +112,10 @@ export function devApi() {
     const path = url.pathname;
     if (!path.startsWith('/api/')) return next();
 
+    if (path === '/api/revision' && req.method === 'GET') {
+      return json(res, 200, { revision: String(state.revision) });
+    }
+
     if (path === '/api/content' && req.method === 'GET') return json(res, 200, statePayload());
 
     // Public: the admin library picker and any client may read the upload list.
@@ -167,7 +176,19 @@ export function devApi() {
       if (req.method === 'GET') return json(res, 200, migrateContent(state.content));
       if (req.method === 'PUT') {
         const body = await readBody(req);
+        // Mirror production: reject a save from a tab that started on an
+        // older content version, so two devices cannot clobber each other.
+        const stored = state.content?.contentVersion;
+        if (Number.isFinite(body.baseVersion) && Number.isFinite(stored) && stored > body.baseVersion) {
+          return json(res, 409, {
+            error:
+              'This page was edited somewhere else and your copy is out of date. Reload the admin and reapply your change.',
+            stale: true,
+            contentVersion: stored,
+          });
+        }
         state.content = mergeContent(body.content ?? body);
+        bumpRevision();
         try {
           const sql = db();
           if (sql) {
@@ -197,6 +218,7 @@ export function devApi() {
           order: state.projects.length + 1,
         };
         state.projects = [project, ...state.projects];
+        bumpRevision();
         try {
           const sql = db();
           if (sql) {
@@ -218,6 +240,7 @@ export function devApi() {
       if (req.method === 'PATCH') {
         const body = await readBody(req);
         state.projects = state.projects.map((p) => (p.id === id ? { ...p, ...body } : p));
+        bumpRevision();
         const updated = state.projects.find((p) => p.id === id);
         try {
           const sql = db();
@@ -236,6 +259,7 @@ export function devApi() {
       }
       if (req.method === 'DELETE') {
         state.projects = state.projects.filter((p) => p.id !== id);
+        bumpRevision();
         try {
           const sql = db();
           if (sql) {

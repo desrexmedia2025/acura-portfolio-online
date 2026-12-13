@@ -118,6 +118,16 @@ const STEPS = [
       };
     },
   },
+  {
+    from: 5,
+    label: 'Move project filter labels into editable content',
+    apply(content) {
+      // The filter chips used to be a hardcoded export. They now live in
+      // content so the admin can rename them.
+      if (Array.isArray(content?.categories) && content.categories.length) return content;
+      return { ...content, categories: structuredClone(DEFAULT_CONTENT.categories) };
+    },
+  },
 ];
 
 export const CURRENT_VERSION = DEFAULT_CONTENT.contentVersion ?? 1;

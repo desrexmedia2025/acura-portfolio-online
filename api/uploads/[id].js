@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   const { url } = rows[0];
 
   await sql`DELETE FROM uploads WHERE id = ${id}`;
-  await sql`UPDATE projects SET image_url = NULL WHERE image_url = ${url}`;
+  await sql`UPDATE projects SET image_url = NULL, updated_at = NOW() WHERE image_url = ${url}`;
 
   // Detach the image everywhere it is still referenced, so no page is left
   // pointing at a URL that now 404s.

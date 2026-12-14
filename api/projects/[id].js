@@ -34,7 +34,8 @@ export default async function handler(req, res) {
       blurb      = COALESCE(${body.blurb ?? null}, blurb),
       image_url  = COALESCE(${body.imageUrl ?? null}, image_url),
       sort_order = COALESCE(${body.order === undefined ? null : Number(body.order)}, sort_order),
-      featured   = COALESCE(${body.featured === undefined ? null : Boolean(body.featured)}, featured)
+      featured   = COALESCE(${body.featured === undefined ? null : Boolean(body.featured)}, featured),
+      updated_at = NOW()
     WHERE id = ${id}
     RETURNING ${sql.unsafe(PROJECT_COLUMNS)}`;
   if (!rows.length) return send(res, 404, { error: 'Project not found.' });

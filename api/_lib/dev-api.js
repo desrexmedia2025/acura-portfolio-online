@@ -248,7 +248,7 @@ export function devApi() {
             await ensureSchema(sql);
             await sql`UPDATE projects SET title = ${updated.title}, category = ${updated.category},
               scope = ${updated.scope}, blurb = ${updated.blurb}, image_url = ${updated.imageUrl},
-              featured = ${updated.featured}, sort_order = ${updated.order}
+              featured = ${updated.featured}, sort_order = ${updated.order}, updated_at = NOW()
               WHERE id = ${id}`;
           }
         } catch (err) {

@@ -17,18 +17,26 @@ export default async function handler(req, res) {
   if (!sql) return send(res, 200, { revision: 'seed' });
   await ensureSchema(sql);
 
+  // Keep this query aligned with the actual settings schema (key, value,
+  // updated_at). The former MAX(id) referenced a column that does not exist,
+  // making every production revision probe fail and leaving open pages stale.
   const rows = await sql`
-    SELECT
-      COALESCE(EXTRACT(EPOCH FROM MAX(updated_at))::text, '0') AS content_at,
-      COALESCE(MAX(id), '') AS project_at
+    SELECT COALESCE(EXTRACT(EPOCH FROM MAX(updated_at))::text, '0') AS content_at
     FROM settings WHERE key = 'content'`;
 
-  const projectRows = await sql`SELECT COUNT(*)::text AS n, COALESCE(MAX(created_at)::text, '') AS latest FROM projects`;
+  // Count catches inserts/deletes; updated_at catches edits to existing rows.
+  // created_at alone is not sufficient because PATCH never changes it.
+  const projectRows = await sql`
+    SELECT COUNT(*)::text AS n,
+      COALESCE(MAX(updated_at)::text, '') AS latest_update,
+      COALESCE(MAX(created_at)::text, '') AS latest_create
+    FROM projects`;
 
   const revision = [
     rows[0]?.content_at || '0',
     projectRows[0]?.n || '0',
-    projectRows[0]?.latest || '',
+    projectRows[0]?.latest_update || '',
+    projectRows[0]?.latest_create || '',
   ].join('|');
 
   res.status(200).setHeader('Content-Type', 'application/json');

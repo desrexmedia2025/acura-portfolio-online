@@ -71,8 +71,12 @@ export async function ensureSchema(sql) {
     image_url  TEXT,
     sort_order INTEGER NOT NULL DEFAULT 0,
     featured   BOOLEAN NOT NULL DEFAULT FALSE,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`;
+  // Existing installations predate updated_at; add it safely so the revision
+  // probe can detect edits to projects as well as inserts and deletions.
+  await sql`ALTER TABLE projects ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`;
   // Uploads used to be stored as base64 data URLs. Keep the raw bytes and a
   // mime type in separate columns so /api/media/[id] can stream them; `url`
   // stays for rows created before this change.

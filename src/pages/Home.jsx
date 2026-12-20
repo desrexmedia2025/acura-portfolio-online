@@ -46,7 +46,7 @@ export default function Home() {
     setOpenId(projects[(openIndex + delta + projects.length) % projects.length].id);
   };
 
-  const { hero, services, coreServices, everyday, faq } = content;
+  const { hero, services, coreServices, everyday, faq, portfolio } = content;
 
   return (
     <>

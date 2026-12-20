@@ -130,5 +130,5 @@ export function useSite() {
   return ctx;
 }
 
-export const categoryLabel = (id) =>
-  DEFAULT_CATEGORIES.find((c) => c.id === id)?.label || id;
+export const categoryLabel = (id, categories = DEFAULT_CATEGORIES) =>
+  categories.find((category) => category.id === id)?.label || id;

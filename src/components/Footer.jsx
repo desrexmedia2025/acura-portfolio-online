@@ -36,7 +36,7 @@ export default function Footer() {
               <b>{brand.logoSub}</b>
             </span>
           </Link>
-          <p>{brand.name} builds the look and the launch — brand, web, photo and film under one roof in {brand.location}.</p>
+          <p>{brand.name} works across design, web and production in {brand.location}.</p>
           {socials.length > 0 && (
             <ul className="footer__socials">
               {socials.map((s) => {

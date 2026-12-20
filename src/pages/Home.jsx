@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import ProjectCard from '../components/ProjectCard';
-import Lightbox from '../components/Lightbox';
 import { useReveal } from '../lib/useReveal';
 import { categoryLabel, useSite } from '../lib/SiteContext';
+import ProjectCard from '../components/ProjectCard';
+import Lightbox from '../components/Lightbox';
 import Hero from '../components/Hero';
 import ServicesSection from '../components/ServicesSection';
 import EverydayServices from '../components/EverydayServices';
@@ -18,31 +18,31 @@ export default function Home() {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return projects.filter((p) => {
-      const inFilter = filter === 'all' || p.category === filter;
+    return projects.filter((project) => {
+      const inFilter = filter === 'all' || project.category === filter;
       const inQuery =
         !q ||
-        p.title?.toLowerCase().includes(q) ||
-        p.scope?.toLowerCase().includes(q) ||
-        categoryLabel(p.category).toLowerCase().includes(q);
+        project.title?.toLowerCase().includes(q) ||
+        project.scope?.toLowerCase().includes(q) ||
+        categoryLabel(project.category, categories).toLowerCase().includes(q);
       return inFilter && inQuery;
     });
-  }, [projects, filter, query]);
+  }, [projects, filter, query, categories]);
 
   useReveal([visible.length, filter, loading]);
 
   const counts = useMemo(() => {
     const base = { all: projects.length };
-    categories.forEach((c) => {
-      base[c.id] = projects.filter((p) => p.category === c.id).length;
+    categories.forEach((category) => {
+      base[category.id] = projects.filter((project) => project.category === category.id).length;
     });
     return base;
   }, [projects, categories]);
 
-  const openIndex = projects.findIndex((p) => p.id === openId);
+  const openIndex = projects.findIndex((project) => project.id === openId);
   const openProject = openIndex >= 0 ? projects[openIndex] : null;
   const step = (delta) => {
-    if (openIndex < 0) return;
+    if (openIndex < 0 || !projects.length) return;
     setOpenId(projects[(openIndex + delta + projects.length) % projects.length].id);
   };
 
@@ -55,9 +55,9 @@ export default function Home() {
         <div className="marquee__track">
           {[0, 1].map((i) => (
             <span key={i} className="marquee__group">
-              {services.map((s) => (
-                <span key={s.title} className="marquee__pair">
-                  <span>{s.title}</span>
+              {services.map((service) => (
+                <span key={service.title} className="marquee__pair">
+                  <span>{service.title}</span>
                   <i>✳</i>
                 </span>
               ))}
@@ -67,16 +67,13 @@ export default function Home() {
       </div>
 
       <section id="work" className="work wrap">
-        <div className="section-head" data-reveal>
+        <header className="section-head" data-reveal>
           <div>
-            <span className="eyebrow">Selected work</span>
-            <h2>The index</h2>
+            <span className="eyebrow">{portfolio.eyebrow}</span>
+            <h2>{portfolio.title}</h2>
           </div>
-          <p>
-            Filter by discipline or search by name. Every project opens into a detail view —
-            websites, identities, shoots and films in one place.
-          </p>
-        </div>
+          <p>{portfolio.body}</p>
+        </header>
 
         <div className="controls" data-reveal>
           <div className="tabs" role="tablist" aria-label="Filter projects by discipline">
@@ -108,12 +105,12 @@ export default function Home() {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(event) => setQuery(event.target.value)}
               placeholder="Search projects…"
             />
             {query && (
               <button type="button" onClick={() => setQuery('')} aria-label="Clear search">
-                ✕
+                <span aria-hidden="true">×</span>
               </button>
             )}
           </label>
@@ -125,9 +122,9 @@ export default function Home() {
         </p>
 
         {loading ? (
-          <div className="grid">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="card-skeleton" aria-hidden="true" />
+          <div className="grid" aria-label="Loading projects">
+            {[0, 1, 2, 3, 4, 5].map((index) => (
+              <div key={index} className="card-skeleton" aria-hidden="true" />
             ))}
           </div>
         ) : (
@@ -158,40 +155,19 @@ export default function Home() {
       <ServicesSection data={coreServices} />
       <EverydayServices data={everyday} />
       <Faq data={faq} />
-
-      <ContactBand
-        eyebrow="Start a project"
-        title="Ready to start your project?"
-        body="Let's talk about your ideas and build something amazing together."
-      />
+      <ContactBand />
 
       <section className="home__next wrap">
         <div className="home__next-copy" data-reveal>
           <span className="eyebrow">Explore</span>
-          <h2>More than a gallery</h2>
-          <p>See what we do, who we are, and how a project runs from first call to launch.</p>
+          <h2>More about the studio</h2>
+          <p>Read about the services, the people behind the work and how projects run.</p>
         </div>
         <div className="home__next-links" data-reveal>
-          <Link to="/services">
-            <span className="eyebrow">01</span>
-            What we do
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link to="/about">
-            <span className="eyebrow">02</span>
-            The studio
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link to="/process">
-            <span className="eyebrow">03</span>
-            How it works
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link to="/contact">
-            <span className="eyebrow">04</span>
-            Start a project
-            <span aria-hidden="true">→</span>
-          </Link>
+          <Link to="/services"><span className="eyebrow">01</span>Services<span aria-hidden="true">→</span></Link>
+          <Link to="/about"><span className="eyebrow">02</span>About<span aria-hidden="true">→</span></Link>
+          <Link to="/process"><span className="eyebrow">03</span>Process<span aria-hidden="true">→</span></Link>
+          <Link to="/contact"><span className="eyebrow">04</span>Contact<span aria-hidden="true">→</span></Link>
         </div>
       </section>
 

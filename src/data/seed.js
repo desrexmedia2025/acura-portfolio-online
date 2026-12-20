@@ -5,7 +5,7 @@
 export const DEFAULT_CONTENT = {
   // Bumped when the shape or the defaults of a section change materially.
   // Stored content below this version is migrated forward on read.
-  contentVersion: 6,
+  contentVersion: 7,
 
   brand: {
     name: 'Acurastudio',
@@ -21,32 +21,27 @@ export const DEFAULT_CONTENT = {
     titleEm: 'look',
     titleTail: 'and the launch.',
     lede:
-      'Acurastudio is a media and technology studio in Accra. We design and build websites, craft brands, and shoot the photography, video and media that make them feel real.',
+      'Acurastudio is an Accra-based media and technology studio. We build websites, shape identities and make the photography and film that go with them.',
     // The reference puts the primary action first and the portfolio second.
     primaryCta: { label: 'Start a Project', href: '/contact' },
     secondaryCta: { label: 'View Portfolio', href: '#work' },
-    stats: [
-      { value: '6', label: 'Disciplines under one roof' },
-      { value: '40+', label: 'Projects delivered' },
-      { value: '5.0', label: 'Client rating' },
-    ],
     heroImage: '/seed/hero-studio.jpg',
-    heroImageCaption: 'Inside the studio — Accra',
+    heroImageCaption: 'A project taking shape in the studio',
 
-    // Home hero presentation (inspired by the reference layout).
-    badge: 'Professional IT Solutions',
-    floatingBadge: 'Shot on set, Accra',
-    ratingBadge: 'Film · Photo · Brand',
-    trust: [
-      { icon: 'check', label: 'Brand, code & camera in house' },
-      { icon: 'shield', label: 'Fixed quote before we start' },
-      { icon: 'bolt', label: 'Accra-based, working worldwide' },
-    ],
+    // Studio-specific signals around the hero image.
+    badge: 'Design · Web · Production',
+    floatingBadge: 'Made in Accra',
+    ratingBadge: 'Photo · Film · Brand',
     cards: [
-      { icon: 'code', title: 'Web Development', note: 'Sites, storefronts, platforms' },
-      { icon: 'palette', title: 'Graphic Design', note: 'Identity, print, social' },
-      { icon: 'camera', title: 'Media Shots', note: 'Social-first stills' },
-      { icon: 'video', title: 'Photo & Film', note: 'Shot and edited in house' },
+      { icon: 'code', title: 'Web Development', note: 'Websites & platforms' },
+      { icon: 'palette', title: 'Graphic Design', note: 'Identity & print' },
+      { icon: 'camera', title: 'Photography', note: 'Portraits & products' },
+      { icon: 'video', title: 'Videography', note: 'Films & short-form video' },
+    ],
+    trust: [
+      { icon: 'check', label: 'Design, development and production in house' },
+      { icon: 'shield', label: 'Scope and price agreed before work starts' },
+      { icon: 'camera', label: 'Based in Accra, working across Ghana' },
     ],
   },
 
@@ -54,12 +49,18 @@ export const DEFAULT_CONTENT = {
     eyebrow: 'The studio',
     title: 'Media and tech, in the same room.',
     body:
-      'Most brands hire a designer, then a developer, then a photographer — and hope it holds together. Acurastudio keeps all three in-house, so a website, its brand and the media that fills it are made by one team with one point of view. We work with businesses, schools, artists and organisations across Ghana and beyond.',
+      'Design, development and production can be planned together from the first brief. Based in Accra, the studio works with businesses, schools, artists and organisations across Ghana.',
     points: [
-      { title: 'One team, end to end', body: 'Brand, code and camera under one roof — nothing gets lost in handover.' },
-      { title: 'Built for Ghana', body: 'Fast on the networks and devices people here actually use.' },
-      { title: 'Made to be seen', body: 'Work that is photographed, filmed and launched, not just delivered.' },
+      { title: 'Design and development', body: 'Identity work and websites are planned together when a project needs both.' },
+      { title: 'Production', body: 'Photography and video, from planning and the shoot to the edit.' },
+      { title: 'Based in Accra', body: 'The studio works with businesses and organisations in Ghana.' },
     ],
+  },
+
+  portfolio: {
+    eyebrow: 'Studio work',
+    title: 'Projects from the studio.',
+    body: 'Websites, identities, photography and film from projects in Ghana.',
   },
 
   // Labels for the project filter chips. Editable so the admin stays the
@@ -70,17 +71,17 @@ export const DEFAULT_CONTENT = {
     { id: 'media', label: 'Media Shots' },
     { id: 'videography', label: 'Videography' },
     { id: 'photography', label: 'Photography' },
-    { id: 'more', label: 'More' },
+    { id: 'more', label: 'Web Platforms' },
   ],
   services: [
     {
       icon: 'code',
       title: 'Web Development',
-      note: 'Sites that load fast and turn visits into enquiries.',
+      note: 'Business websites, online stores and landing pages.',
       detail:
-        'Design and build, from a single landing page to a storefront with payments — written to run on the networks and devices people here actually use.',
+        'Plan, design and build a site around its content and features, then test it across screen sizes before launch.',
       media: [
-        { type: 'image', url: '/seed/web-platform.jpg', caption: 'Sankofa Pay — platform build' },
+        { type: 'image', url: '/seed/web-platform.jpg', caption: 'Web platform interface example' },
         { type: 'image', url: '/seed/hero-studio.jpg', caption: 'Working session, Accra' },
       ],
       features: ['Business websites', 'E-commerce stores', 'Landing pages', 'CMS builds', 'Performance & SEO', 'Care after launch'],
@@ -88,33 +89,33 @@ export const DEFAULT_CONTENT = {
     {
       icon: 'palette',
       title: 'Graphic Design',
-      note: 'Identity systems that hold together everywhere.',
+      note: 'Logos, identity systems and artwork for print and digital.',
       detail:
-        'Logo, type, colour and layout decided once and applied consistently — so a flyer, a shopfront and an Instagram post all look like the same business.',
+        'A logo and visual system, applied across print, shop signage and social artwork.',
       media: [
-        { type: 'image', url: '/seed/graphic-identity.jpg', caption: 'Adinkra Coffee — identity' },
+        { type: 'image', url: '/seed/graphic-identity.jpg', caption: 'Graphic identity example' },
       ],
       features: ['Logo systems', 'Brand identity', 'Flyers & posters', 'Social artwork', 'Business cards', 'Print preparation'],
     },
     {
       icon: 'camera',
       title: 'Media Shots',
-      note: 'Social-first stills, delivered ready for the feed.',
+      note: 'Still images for products, launches and social content.',
       detail:
-        'Scroll-stopping image sets for launches, products and profiles — shot, selected and edited so you can post the same week.',
+        'Plan the shots, photograph the subject and edit selected images for the intended channels.',
       media: [
-        { type: 'image', url: '/seed/media-event.jpg', caption: 'Creative Week — content set' },
+        { type: 'image', url: '/seed/media-event.jpg', caption: 'Event photography example' },
       ],
-      features: ['Product stills', 'Social content sets', 'Launch imagery', 'Profile portraits', 'Same-week delivery', 'Edited & retouched'],
+      features: ['Product stills', 'Social content sets', 'Launch imagery', 'Profile portraits', 'Edited images', 'Retouching'],
     },
     {
       icon: 'video',
       title: 'Videography',
-      note: 'Films and reels, from first concept to final cut.',
+      note: 'Video production for brands, events and social channels.',
       detail:
-        'Concept, shoot and edit under one roof — a thirty-second reel for the feed or a full brand film, with the sound and colour work done properly.',
+        'Plan and film a project, then edit the footage for its intended format — from short social videos to longer brand pieces.',
       media: [
-        { type: 'image', url: '/seed/videography-set.jpg', caption: 'Night Market Film — on set' },
+        { type: 'image', url: '/seed/videography-set.jpg', caption: 'Videography on set' },
       ],
       features: ['Brand films', 'Event coverage', 'Short-form reels', 'Adverts', 'Concept & scripting', 'Edit, colour & sound'],
     },
@@ -125,34 +126,37 @@ export const DEFAULT_CONTENT = {
       detail:
         'Portraits, products, events and editorial, lit and directed on set, then retouched and delivered in the sizes you need for web, print and press.',
       media: [
-        { type: 'image', url: '/seed/photography-portrait.jpg', caption: 'Portraits of Accra' },
+        { type: 'image', url: '/seed/photography-portrait.jpg', caption: 'Portrait photography example' },
       ],
       features: ['Portraits', 'Product photography', 'Event photography', 'Editorial', 'Studio or location', 'Retouching included'],
     },
     {
       icon: 'growth',
       title: 'Web Platforms',
-      note: 'The systems behind a business, not just its front door.',
+      note: 'Custom web applications for tasks beyond a standard website.',
       detail:
-        'Dashboards, booking systems and data tools with accounts, payments, admin panels and reporting — built to be handed over and run by your team.',
+        'Scope the workflows and access your team needs, then build a browser-based tool around them.',
       media: [
-        { type: 'image', url: '/seed/web-platform.jpg', caption: 'Dashboard build' },
+        { type: 'image', url: '/seed/web-platform.jpg', caption: 'Web application interface example' },
       ],
       features: ['Dashboards', 'Booking systems', 'User accounts', 'Payments', 'Admin panels', 'Handover & training'],
     },
   ],
 
   process: [
-    { step: '01', title: 'Talk it through', body: 'You tell us what you are building and who it is for. We ask the questions that shape the brief.' },
-    { step: '02', title: 'Plan and design', body: 'We map the solution and design the look, so you see where it is going before we build.' },
-    { step: '03', title: 'Build and shoot', body: 'Development and production run together with regular updates, tested on the devices your customers use.' },
-    { step: '04', title: 'Launch and support', body: 'We go live and stay with you after — fixes, maintenance and the next round of work.' },
+    { step: '01', title: 'Set the brief', body: 'We discuss what you need, who it is for and what the project includes.' },
+    { step: '02', title: 'Agree the scope', body: 'We outline the work, deliverables and schedule before production begins.' },
+    { step: '03', title: 'Make the work', body: 'Design, development or production moves forward against the agreed brief.' },
+    { step: '04', title: 'Review and deliver', body: 'We share the finished work and discuss any agreed follow-up support.' },
   ],
 
   contact: {
     eyebrow: 'Start a project',
-    title: 'Want us to build yours next?',
-    body: 'Tell us what you are working on. We reply within 24 hours, usually much sooner.',
+    title: 'Tell us what you are making.',
+    body: 'Share the project you have in mind. We will discuss the brief, scope and next steps.',
+    ctaEyebrow: 'Start a project',
+    ctaTitle: 'Start a conversation.',
+    ctaBody: 'Send a brief or a few notes about the project. We can discuss scope and next steps.',
     email: 'hello@acurastudio.com',
     phone: '+233 20 000 0000',
     whatsapp: '+233 20 000 0000',
@@ -167,20 +171,20 @@ export const DEFAULT_CONTENT = {
 
   // The three headline disciplines shown as large cards on the home page.
   coreServices: {
-    eyebrow: 'Our Core Services',
-    title: 'Our Core',
-    titleEm: 'Services',
-    lede: 'We provide end-to-end digital solutions tailored to your business needs.',
+    eyebrow: 'Studio disciplines',
+    title: 'Services',
+    titleEm: 'at a glance',
+    lede: 'Websites, identity design and photography for businesses and organisations.',
     items: [
       {
         icon: 'code',
         title: 'Web Development',
-        body: 'Fast, responsive websites, storefronts and platforms — built to load quickly on the networks and devices people actually use.',
+        body: 'Responsive websites, online stores and web platforms, built to the agreed brief.',
       },
       {
         icon: 'palette',
         title: 'Graphic Design',
-        body: 'Logos, identity systems, flyers and social artwork that keep a brand looking like itself everywhere it shows up.',
+        body: 'Logos, identity systems, flyers and social artwork for print and digital use.',
       },
       {
         icon: 'camera',
@@ -193,41 +197,17 @@ export const DEFAULT_CONTENT = {
   // What the studio actually does, beyond the three headline disciplines.
   // Grouped so a visitor can find the thing that matches what they need.
   everyday: {
-    eyebrow: 'Everything we do',
-    title: 'More than',
-    titleEm: 'the headline',
-    lede: 'The studio runs on a wider bench than three services — here is the full spread, from the launch campaign to what happens after go-live.',
+    eyebrow: 'What we do',
+    title: 'One studio.',
+    titleEm: 'Six disciplines.',
+    lede: 'Six disciplines, with examples of the work each covers.',
     items: [
-      {
-        icon: 'camera',
-        title: 'Media Shots',
-        body: 'Social-first stills and content packages for launches, products and profiles — delivered ready for the feed.',
-      },
-      {
-        icon: 'video',
-        title: 'Videography',
-        body: 'Brand films, adverts, event coverage and short-form reels, from concept through to the final edit.',
-      },
-      {
-        icon: 'palette',
-        title: 'Identity & Print',
-        body: 'Logo systems, stationery, flyers, banners and packaging artwork, prepared properly for print.',
-      },
-      {
-        icon: 'code',
-        title: 'Websites & Storefronts',
-        body: 'Marketing sites, e-commerce builds and content-managed platforms that you can update yourself.',
-      },
-      {
-        icon: 'growth',
-        title: 'Web Platforms',
-        body: 'Dashboards, booking systems and data platforms with accounts, payments and admin tools.',
-      },
-      {
-        icon: 'check',
-        title: 'Care After Launch',
-        body: 'Updates, fixes, new content and the next round of features, with someone who already knows the build.',
-      },
+      { icon: 'code', title: 'Web Development', body: 'Business websites, online stores and landing pages.' },
+      { icon: 'palette', title: 'Graphic Design', body: 'Logo systems, brand identity and artwork for print and digital.' },
+      { icon: 'camera', title: 'Media Shots', body: 'Still images for products, launches and social content.' },
+      { icon: 'video', title: 'Videography', body: 'Video production for brands, events and social channels.' },
+      { icon: 'camera', title: 'Photography', body: 'Portrait, product, event and editorial photography.' },
+      { icon: 'growth', title: 'Web Platforms', body: 'Custom browser-based applications built around specific workflows.' },
     ],
   },
 
@@ -239,11 +219,11 @@ export const DEFAULT_CONTENT = {
     items: [
       {
         q: 'How long does it take to build a website?',
-        a: 'It depends on the type of website. A simple business website takes about 3–7 days, while a more complex web application can take 2–4 weeks. We always discuss timelines with you before starting.',
+        a: 'Timing depends on the scope, content and features. We will agree on a schedule after discussing the brief.',
       },
       {
         q: 'How much does a website cost?',
-        a: 'Cost depends on scope — number of pages, custom features, content and integrations. Send us a short brief and we will come back with a fixed quote before any work begins.',
+        a: 'Cost depends on the scope, content and features. Share a brief and we can discuss what the project involves.',
       },
       {
         q: 'What information do I need to provide to start a project?',
@@ -251,15 +231,15 @@ export const DEFAULT_CONTENT = {
       },
       {
         q: 'Do you offer website maintenance after delivery?',
-        a: 'Yes. We stay with you after launch — fixes, updates, new content and the next round of features. Tell us what you need and we will set up a simple support arrangement.',
+        a: 'Support after launch can include updates, fixes or new features. We can discuss what is needed for your site.',
       },
       {
         q: 'Can you redesign my existing website?',
-        a: 'Yes. We can rebuild the look and structure while keeping the content and search visibility you already have, or move it onto a faster, more modern setup.',
+        a: 'Yes. We can review the existing site, discuss what should change and plan a redesign around the content and functionality you need.',
       },
       {
-        q: 'Do you build mobile apps for both Android and iPhone?',
-        a: 'Yes. We build for Android and iOS, from simple utility apps to full platforms with accounts, payments and dashboards.',
+        q: 'Can you build a web platform?',
+        a: 'Yes. Web platforms can include dashboards, booking systems, user accounts, payments and admin tools. We will scope what your project needs before work starts.',
       },
     ],
   },
@@ -267,7 +247,7 @@ export const DEFAULT_CONTENT = {
   seo: {
     title: 'Acurastudio — Web, brand, photo & film in Accra',
     description:
-      'Acurastudio is a media and technology studio in Accra, Ghana. Web development, graphic design, media shots, videography and photography under one roof.',
+      'Acurastudio is a media and technology studio in Accra, Ghana, offering web development, graphic design, media shots, videography, photography and web platforms.',
   },
 
   footerNote: 'Media and tech · Accra, Ghana',
@@ -277,55 +257,50 @@ export const DEFAULT_CONTENT = {
 export const DEFAULT_PROJECTS = [
   {
     id: 'seed-01-web',
-    title: 'Sankofa Pay',
+    title: 'Web platform interface',
     category: 'web',
-    scope: 'Fintech platform',
-    blurb:
-      'A money-transfer platform for a Ghanaian fintech — wallet, transfers and a clean dashboard built for mobile money first.',
+    scope: 'Web Development',
+    blurb: 'Illustrative dashboard interface shown on a laptop and phone.',
     imageUrl: '/seed/web-platform.jpg',
     order: 1,
-    featured: true,
+    featured: false,
   },
   {
     id: 'seed-02-design',
-    title: 'Adinkra Coffee',
+    title: 'Graphic identity example',
     category: 'design',
-    scope: 'Brand identity',
-    blurb:
-      'Identity, packaging and shop signage for a specialty coffee brand, built on warm neutrals and a single lime accent.',
+    scope: 'Graphic Design',
+    blurb: 'Illustrative identity artwork shown through colour, shapes and print pieces.',
     imageUrl: '/seed/graphic-identity.jpg',
     order: 2,
     featured: false,
   },
   {
     id: 'seed-03-photo',
-    title: 'Portraits of Accra',
+    title: 'Portrait photography example',
     category: 'photography',
-    scope: 'Editorial portrait series',
-    blurb:
-      'An editorial portrait series shot on location around Accra — natural light, film cameras, real people.',
+    scope: 'Photography',
+    blurb: 'A portrait subject photographed on location.',
     imageUrl: '/seed/photography-portrait.jpg',
     order: 3,
     featured: false,
   },
   {
     id: 'seed-04-video',
-    title: 'Night Market Film',
+    title: 'Videography on set',
     category: 'videography',
-    scope: 'Brand film',
-    blurb:
-      'A short brand film shot at dusk across Accra — gimbal work, practical light and a crew that moves fast.',
+    scope: 'Videography',
+    blurb: 'A camera operator filming at dusk.',
     imageUrl: '/seed/videography-set.jpg',
     order: 4,
     featured: false,
   },
   {
     id: 'seed-05-media',
-    title: 'Creative Week Coverage',
+    title: 'Event photography example',
     category: 'media',
-    scope: 'Event media',
-    blurb:
-      'Photo and video coverage of a creative industry week — stage, backstage and the after-party, delivered daily.',
+    scope: 'Media Shots',
+    blurb: 'An event speaker and audience photographed in a live setting.',
     imageUrl: '/seed/media-event.jpg',
     order: 5,
     featured: false,

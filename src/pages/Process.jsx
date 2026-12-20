@@ -11,7 +11,7 @@ export default function ProcessPage() {
       <PageHead
         eyebrow="How it works"
         title="Idea to launch"
-        lede="Four steps, no mystery. You always know what is happening and what comes next."
+        lede="We discuss the brief, agree on the scope and schedule, then make and deliver the work."
       />
 
       <section className="process wrap">
@@ -28,11 +28,7 @@ export default function ProcessPage() {
         </ol>
       </section>
 
-      <ContactBand
-        eyebrow="Ready when you are"
-        title="Start with step one."
-        body="Tell us what you are working on. We reply within 24 hours, usually much sooner."
-      />
+      <ContactBand />
     </>
   );
 }

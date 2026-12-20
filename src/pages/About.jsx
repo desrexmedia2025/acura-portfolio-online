@@ -37,11 +37,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ContactBand
-        eyebrow="Say hello"
-        title="Work with a team that keeps it all in house."
-        body="Brand, code and camera under one roof — one brief, one point of view, nothing lost in handover."
-      />
+      <ContactBand />
     </>
   );
 }

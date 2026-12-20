@@ -5,10 +5,13 @@ import { whatsappLink } from '../lib/nav';
 /**
  * Reusable closing call to action used at the foot of the inner pages.
  */
-export default function ContactBand({ eyebrow = 'Start a project', title, body }) {
+export default function ContactBand({ eyebrow, title, body }) {
   const { content } = useSite();
-  const { contact, whatsappNumber } = content;
-  const cta = whatsappLink(contact || { whatsappNumber });
+  const { contact } = content;
+  const cta = whatsappLink(contact);
+  eyebrow = eyebrow || contact?.ctaEyebrow || 'Start a project';
+  title = title || contact?.ctaTitle || 'Have something in mind?';
+  body = body || contact?.ctaBody || 'Tell us about the project and we will discuss the next step.';
 
   return (
     <section className="contact-block">

@@ -31,8 +31,8 @@ export default function ServicesPage() {
             Our <em>Services</em>
           </h1>
           <p className="svc-head__lede">
-            Six disciplines under one roof — brand, code and camera in the same studio, so nothing
-            gets lost between a design, a build and the shoot that sells it.
+            From identity and websites to photography and film, these are the six disciplines
+            available from the studio.
           </p>
         </div>
 
@@ -114,11 +114,7 @@ export default function ServicesPage() {
         })}
       </div>
 
-      <ContactBand
-        eyebrow="Next step"
-        title="Not sure which one you need?"
-        body="Tell us what you are building and we will tell you what it takes — no obligation, no jargon."
-      />
+      <ContactBand />
     </>
   );
 }

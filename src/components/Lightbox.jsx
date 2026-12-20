@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import ProjectImage from './ProjectImage';
-import { categoryLabel } from '../lib/SiteContext';
+import { categoryLabel, useSite } from '../lib/SiteContext';
 
 export default function Lightbox({ project, total, onClose, onPrev, onNext }) {
+  const { categories } = useSite();
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === 'Escape') onClose();
@@ -22,7 +23,7 @@ export default function Lightbox({ project, total, onClose, onPrev, onNext }) {
       <button type="button" className="lightbox__scrim" onClick={onClose} aria-label="Close project" />
       <div className="lightbox__panel">
         <header className="lightbox__bar">
-          <span className="lightbox__index">{categoryLabel(project.category)}</span>
+          <span className="lightbox__index">{categoryLabel(project.category, categories)}</span>
           <div className="lightbox__nav">
             <button type="button" onClick={onPrev} aria-label="Previous project">
               ←
@@ -50,7 +51,7 @@ export default function Lightbox({ project, total, onClose, onPrev, onNext }) {
             <dl className="lightbox__facts">
               <div>
                 <dt>Discipline</dt>
-                <dd>{project.scope || categoryLabel(project.category)}</dd>
+                <dd>{project.scope || categoryLabel(project.category, categories)}</dd>
               </div>
               <div>
                 <dt>Studio</dt>

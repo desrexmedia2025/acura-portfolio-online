@@ -125,6 +125,13 @@ export default function ContentPanel({ content, onSaved, notify }) {
         </section>
 
         <section className="group">
+          <h3>Portfolio introduction</h3>
+          <Text label="Eyebrow" value={draft.portfolio?.eyebrow} onChange={(v) => set('portfolio.eyebrow', v)} />
+          <Text label="Title" value={draft.portfolio?.title} onChange={(v) => set('portfolio.title', v)} />
+          <Area label="Description" rows={2} value={draft.portfolio?.body} onChange={(v) => set('portfolio.body', v)} />
+        </section>
+
+        <section className="group">
           <h3>Project filters</h3>
           <p className="hint">
             The labels on the filter chips above the work grid. The id stays fixed so existing
@@ -201,8 +208,10 @@ export default function ContentPanel({ content, onSaved, notify }) {
         <section className="group">
           <h3>Contact</h3>
           <div className="grid-2">
-            <Text label="Eyebrow" value={draft.contact?.eyebrow} onChange={(v) => set('contact.eyebrow', v)} />
-            <Text label="Title" value={draft.contact?.title} onChange={(v) => set('contact.title', v)} />
+          <Text label="Eyebrow" value={draft.contact?.eyebrow} onChange={(v) => set('contact.eyebrow', v)} />
+          <Text label="Title" value={draft.contact?.title} onChange={(v) => set('contact.title', v)} />
+          <Text label="CTA eyebrow" value={draft.contact?.ctaEyebrow} onChange={(v) => set('contact.ctaEyebrow', v)} />
+          <Text label="CTA title" value={draft.contact?.ctaTitle} onChange={(v) => set('contact.ctaTitle', v)} />
             <Text label="Email" value={draft.contact?.email} onChange={(v) => set('contact.email', v)} />
             <Text label="Phone (display)" value={draft.contact?.phone} onChange={(v) => set('contact.phone', v)} />
             <Text
@@ -215,6 +224,7 @@ export default function ContentPanel({ content, onSaved, notify }) {
             <Text label="Address" value={draft.contact?.address} onChange={(v) => set('contact.address', v)} />
           </div>
           <Area label="Contact paragraph" rows={2} value={draft.contact?.body} onChange={(v) => set('contact.body', v)} />
+          <Area label="CTA paragraph" rows={2} value={draft.contact?.ctaBody} onChange={(v) => set('contact.ctaBody', v)} />
           <Repeatable
             label="Social links"
             items={draft.contact?.socials}
